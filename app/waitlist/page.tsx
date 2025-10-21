@@ -6,12 +6,119 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Menu, X, Moon, Sun, ExternalLink, ArrowLeft } from "lucide-react"
+import { Menu, X, Moon, Sun, ExternalLink, ArrowLeft, Globe } from "lucide-react"
 import Link from "next/link"
+
+const translations = {
+  en: {
+    nav: {
+      collection: "Collection",
+      phygital: "Phygital",
+      sustainability: "Sustainability",
+      boutique: "Boutique",
+    },
+    header: {
+      subtitle: "Join the Waitlist",
+      title: "Be the First to Know",
+      description:
+        "Enter your details to receive exclusive updates about the Chanel × Decentraland collaboration launch.",
+    },
+    form: {
+      firstName: "First Name",
+      lastName: "Last Name",
+      email: "Email Address",
+      wallet: "Wallet Address (Optional)",
+      walletHelp: "Provide your wallet address for priority access to the collection.",
+      submit: "Join Waitlist",
+      disclaimer: "By joining, you agree to receive updates about the Chanel × Decentraland collaboration.",
+    },
+    success: {
+      title: "Welcome to the Future",
+      description:
+        "Thank you for joining the waitlist. You'll be among the first to know when the Chanel × Decentraland collaboration launches.",
+      return: "Return Home",
+    },
+    benefits: {
+      title: "What to Expect",
+      early: {
+        title: "Early Access",
+        description: "Priority access to the collection before public launch",
+      },
+      updates: {
+        title: "Exclusive Updates",
+        description: "Behind-the-scenes content and launch details",
+      },
+      offers: {
+        title: "Special Offers",
+        description: "Exclusive pricing for waitlist members",
+      },
+    },
+    footer: {
+      tagline: "Eternal Elegance, Infinite Expression",
+      collection: "Collection",
+      about: "About",
+      connect: "Connect",
+      copyright: "© 2025 CHANEL × Decentraland. First luxury maison to offer authenticated phygital pairs.",
+    },
+  },
+  fr: {
+    nav: {
+      collection: "Collection",
+      phygital: "Phygital",
+      sustainability: "Durabilité",
+      boutique: "Boutique",
+    },
+    header: {
+      subtitle: "Rejoindre la Liste d'Attente",
+      title: "Soyez les Premiers Informés",
+      description:
+        "Entrez vos coordonnées pour recevoir des mises à jour exclusives sur le lancement de la collaboration Chanel × Decentraland.",
+    },
+    form: {
+      firstName: "Prénom",
+      lastName: "Nom",
+      email: "Adresse Email",
+      wallet: "Adresse Wallet (Optionnel)",
+      walletHelp: "Fournissez votre adresse wallet pour un accès prioritaire à la collection.",
+      submit: "Rejoindre la Liste",
+      disclaimer:
+        "En vous inscrivant, vous acceptez de recevoir des mises à jour sur la collaboration Chanel × Decentraland.",
+    },
+    success: {
+      title: "Bienvenue dans le Futur",
+      description:
+        "Merci d'avoir rejoint la liste d'attente. Vous serez parmi les premiers informés du lancement de la collaboration Chanel × Decentraland.",
+      return: "Retour à l'Accueil",
+    },
+    benefits: {
+      title: "À Quoi S'Attendre",
+      early: {
+        title: "Accès Anticipé",
+        description: "Accès prioritaire à la collection avant le lancement public",
+      },
+      updates: {
+        title: "Mises à Jour Exclusives",
+        description: "Contenu en coulisses et détails du lancement",
+      },
+      offers: {
+        title: "Offres Spéciales",
+        description: "Tarifs exclusifs pour les membres de la liste d'attente",
+      },
+    },
+    footer: {
+      tagline: "Élégance Éternelle, Expression Infinie",
+      collection: "Collection",
+      about: "À Propos",
+      connect: "Connecter",
+      copyright: "© 2025 CHANEL × Decentraland. Première maison de luxe à offrir des paires phygitales authentifiées.",
+    },
+  },
+}
 
 export default function WaitlistPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [darkMode, setDarkMode] = useState(false)
+  const [language, setLanguage] = useState<"en" | "fr">("en")
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -19,6 +126,8 @@ export default function WaitlistPage() {
     walletAddress: "",
   })
   const [submitted, setSubmitted] = useState(false)
+
+  const t = translations[language]
 
   useEffect(() => {
     const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -33,9 +142,12 @@ export default function WaitlistPage() {
     document.documentElement.classList.toggle("dark")
   }
 
+  const toggleLanguage = () => {
+    setLanguage((prev) => (prev === "en" ? "fr" : "en"))
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Here you would typically send the data to your backend
     console.log("Form submitted:", formData)
     setSubmitted(true)
   }
@@ -91,20 +203,28 @@ export default function WaitlistPage() {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-6">
               <Link href="/#collection" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
-                Collection
+                {t.nav.collection}
               </Link>
               <Link href="/#phygital" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
-                Phygital
+                {t.nav.phygital}
               </Link>
               <Link
                 href="/#sustainability"
                 className="text-sm tracking-wide hover:text-muted-foreground transition-colors"
               >
-                Sustainability
+                {t.nav.sustainability}
               </Link>
               <Link href="/#boutique" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
-                Boutique
+                {t.nav.boutique}
               </Link>
+              <button
+                onClick={toggleLanguage}
+                className="p-2 hover:bg-accent rounded-md transition-colors flex items-center gap-1.5"
+                aria-label="Toggle language"
+              >
+                <Globe className="w-4 h-4" />
+                <span className="text-xs font-medium">{language.toUpperCase()}</span>
+              </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
@@ -116,6 +236,13 @@ export default function WaitlistPage() {
 
             {/* Mobile Menu Button */}
             <div className="flex md:hidden items-center gap-2">
+              <button
+                onClick={toggleLanguage}
+                className="p-2 hover:bg-accent rounded-md transition-colors"
+                aria-label="Toggle language"
+              >
+                <Globe className="w-5 h-5" />
+              </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
@@ -130,21 +257,20 @@ export default function WaitlistPage() {
           </div>
         </div>
 
-        {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border bg-background">
             <div className="px-6 py-6 space-y-4">
               <Link href="/#collection" className="block text-sm tracking-wide">
-                Collection
+                {t.nav.collection}
               </Link>
               <Link href="/#phygital" className="block text-sm tracking-wide">
-                Phygital
+                {t.nav.phygital}
               </Link>
               <Link href="/#sustainability" className="block text-sm tracking-wide">
-                Sustainability
+                {t.nav.sustainability}
               </Link>
               <Link href="/#boutique" className="block text-sm tracking-wide">
-                Boutique
+                {t.nav.boutique}
               </Link>
             </div>
           </div>
@@ -163,13 +289,11 @@ export default function WaitlistPage() {
                   <span className="text-xs opacity-40">×</span>
                   <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-8 w-auto rounded-sm" />
                 </div>
-                <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">Join the Waitlist</p>
+                <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.header.subtitle}</p>
                 <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl leading-tight">
-                  Be the First to Know
+                  {t.header.title}
                 </h1>
-                <p className="text-muted-foreground leading-relaxed">
-                  Enter your details to receive exclusive updates about the Chanel × Decentraland collaboration launch.
-                </p>
+                <p className="text-muted-foreground leading-relaxed">{t.header.description}</p>
               </div>
 
               {/* Form */}
@@ -177,7 +301,7 @@ export default function WaitlistPage() {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label htmlFor="firstName" className="text-sm font-medium">
-                      First Name *
+                      {t.form.firstName} *
                     </label>
                     <Input
                       id="firstName"
@@ -187,12 +311,11 @@ export default function WaitlistPage() {
                       value={formData.firstName}
                       onChange={handleChange}
                       className="h-12"
-                      placeholder="Enter your first name"
                     />
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="lastName" className="text-sm font-medium">
-                      Last Name *
+                      {t.form.lastName} *
                     </label>
                     <Input
                       id="lastName"
@@ -202,14 +325,13 @@ export default function WaitlistPage() {
                       value={formData.lastName}
                       onChange={handleChange}
                       className="h-12"
-                      placeholder="Enter your last name"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <label htmlFor="email" className="text-sm font-medium">
-                    Email Address *
+                    {t.form.email} *
                   </label>
                   <Input
                     id="email"
@@ -219,13 +341,12 @@ export default function WaitlistPage() {
                     value={formData.email}
                     onChange={handleChange}
                     className="h-12"
-                    placeholder="your.email@example.com"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label htmlFor="walletAddress" className="text-sm font-medium">
-                    Wallet Address (Optional)
+                    {t.form.wallet}
                   </label>
                   <Input
                     id="walletAddress"
@@ -236,18 +357,14 @@ export default function WaitlistPage() {
                     className="h-12"
                     placeholder="0x..."
                   />
-                  <p className="text-xs text-muted-foreground">
-                    Provide your wallet address for priority access to the collection.
-                  </p>
+                  <p className="text-xs text-muted-foreground">{t.form.walletHelp}</p>
                 </div>
 
                 <Button type="submit" size="lg" className="w-full h-12">
-                  Join Waitlist
+                  {t.form.submit}
                 </Button>
 
-                <p className="text-xs text-muted-foreground text-center">
-                  By joining, you agree to receive updates about the Chanel × Decentraland collaboration.
-                </p>
+                <p className="text-xs text-muted-foreground text-center">{t.form.disclaimer}</p>
               </form>
             </Card>
           ) : (
@@ -270,17 +387,14 @@ export default function WaitlistPage() {
                   </svg>
                 </div>
                 <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl leading-tight">
-                  Welcome to the Future
+                  {t.success.title}
                 </h2>
-                <p className="text-muted-foreground leading-relaxed max-w-md mx-auto">
-                  Thank you for joining the waitlist. You'll be among the first to know when the Chanel × Decentraland
-                  collaboration launches.
-                </p>
+                <p className="text-muted-foreground leading-relaxed max-w-md mx-auto">{t.success.description}</p>
               </div>
               <div className="pt-4">
                 <Link href="/">
                   <Button size="lg" variant="outline" className="min-w-[200px] bg-transparent">
-                    Return Home
+                    {t.success.return}
                   </Button>
                 </Link>
               </div>
@@ -289,19 +403,19 @@ export default function WaitlistPage() {
 
           {/* Additional Info */}
           <div className="mt-12 text-center space-y-6">
-            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">What to Expect</p>
+            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.benefits.title}</p>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="space-y-2">
-                <p className="font-[family-name:var(--font-playfair)] text-xl">Early Access</p>
-                <p className="text-sm text-muted-foreground">Priority access to the collection before public launch</p>
+                <p className="font-[family-name:var(--font-playfair)] text-xl">{t.benefits.early.title}</p>
+                <p className="text-sm text-muted-foreground">{t.benefits.early.description}</p>
               </div>
               <div className="space-y-2">
-                <p className="font-[family-name:var(--font-playfair)] text-xl">Exclusive Updates</p>
-                <p className="text-sm text-muted-foreground">Behind-the-scenes content and launch details</p>
+                <p className="font-[family-name:var(--font-playfair)] text-xl">{t.benefits.updates.title}</p>
+                <p className="text-sm text-muted-foreground">{t.benefits.updates.description}</p>
               </div>
               <div className="space-y-2">
-                <p className="font-[family-name:var(--font-playfair)] text-xl">Special Offers</p>
-                <p className="text-sm text-muted-foreground">Exclusive pricing for waitlist members</p>
+                <p className="font-[family-name:var(--font-playfair)] text-xl">{t.benefits.offers.title}</p>
+                <p className="text-sm text-muted-foreground">{t.benefits.offers.description}</p>
               </div>
             </div>
           </div>
@@ -318,10 +432,10 @@ export default function WaitlistPage() {
                 <span className="text-xs opacity-40">×</span>
                 <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-5 w-auto rounded-sm" />
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">Eternal Elegance, Infinite Expression</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">{t.footer.tagline}</p>
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-medium tracking-wide">Collection</h3>
+              <h3 className="text-sm font-medium tracking-wide">{t.footer.collection}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
                   <Link href="/#collection" className="hover:text-foreground transition-colors">
@@ -341,27 +455,27 @@ export default function WaitlistPage() {
               </ul>
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-medium tracking-wide">About</h3>
+              <h3 className="text-sm font-medium tracking-wide">{t.footer.about}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
                   <Link href="/#phygital" className="hover:text-foreground transition-colors">
-                    Phygital Concept
+                    {t.nav.phygital}
                   </Link>
                 </li>
                 <li>
                   <Link href="/#sustainability" className="hover:text-foreground transition-colors">
-                    Sustainability
+                    {t.nav.sustainability}
                   </Link>
                 </li>
                 <li>
                   <Link href="/#boutique" className="hover:text-foreground transition-colors">
-                    Virtual Boutique
+                    {t.nav.boutique}
                   </Link>
                 </li>
               </ul>
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-medium tracking-wide">Connect</h3>
+              <h3 className="text-sm font-medium tracking-wide">{t.footer.connect}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
                   <a
@@ -392,9 +506,7 @@ export default function WaitlistPage() {
             </div>
           </div>
           <div className="mt-12 pt-8 border-t border-border text-center">
-            <p className="text-xs text-muted-foreground">
-              © 2025 CHANEL × Decentraland. First luxury maison to offer authenticated phygital pairs.
-            </p>
+            <p className="text-xs text-muted-foreground">{t.footer.copyright}</p>
           </div>
         </div>
       </footer>

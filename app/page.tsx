@@ -3,43 +3,266 @@
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Menu, X, Wallet, Moon, Sun, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react"
+import { Menu, X, Wallet, Moon, Sun, ExternalLink, ChevronLeft, ChevronRight, Globe } from "lucide-react"
 import Link from "next/link"
+
+const translations = {
+  en: {
+    nav: {
+      collection: "Collection",
+      phygital: "Phygital",
+      sustainability: "Sustainability",
+      boutique: "Boutique",
+      connect: "Connect",
+      connected: "Connected",
+    },
+    hero: {
+      slides: [
+        {
+          title: "Eternal Elegance,\nInfinite Expression",
+          subtitle: "Double Vie",
+          description: "Chanel's timeless elegance meets digital innovation.",
+        },
+        {
+          title: "The Little Black Dress\nNow Exists Everywhere You Do",
+          subtitle: "Phygital Fashion",
+          description: "Iconic designs across physical and virtual realities.",
+        },
+        {
+          title: "Own the Runway,\nWalk Both Worlds",
+          subtitle: "Democratized Exclusivity",
+          description: "Ultra-premium positioning for digital natives.",
+        },
+        {
+          title: "Where Craftsmanship\nMeets Code",
+          subtitle: "100+ Years of Heritage",
+          description: "Same ateliers, same standards, new canvas.",
+        },
+      ],
+      explore: "Explore Collection",
+      learn: "Learn More",
+    },
+    quote: "The little black dress now exists everywhere you do",
+    phygital: {
+      subtitle: "Own the Runway, Walk Both Worlds",
+      title: "Where Craftsmanship\nMeets Code",
+      description:
+        "Chanel's signature elements rendered across digital and physical realities with NFT authentication.",
+    },
+    collection: {
+      subtitle: "Democratized Exclusivity",
+      title: "The Collection",
+      digital: {
+        title: "Digital Wearables",
+        description: "Exclusive digital fashion for your Decentraland avatar.",
+      },
+      phygital: {
+        title: "Phygital Pairs",
+        description: "Digital NFT paired with exclusive physical piece.",
+        badge: "SIGNATURE",
+      },
+      limited: {
+        title: "Limited Editions",
+        description: "Ultra-exclusive drops. Never more than 2,000 pieces.",
+      },
+      view: "View Collection",
+    },
+    proof: {
+      subtitle: "Your Digital Identity Deserves Couture",
+      title: "Proof of Taste",
+      description: "NFT ownership grants exclusive access to events, drops, and Fashion Week viewing.",
+      benefits: ["Exclusive event access", "Priority for future drops", "Virtual Fashion Week viewing"],
+    },
+    sustainability: {
+      subtitle: "Luxury That Doesn't Cost the Earth",
+      title: "Sustainable Innovation",
+      description: "Digital-first fashion reduces overproduction. Made-to-order pieces eliminate waste.",
+      stats: {
+        carbon: "Carbon-neutral",
+        waste: "Waste",
+        longevity: "Longevity",
+      },
+    },
+    boutique: {
+      title: "Visit Our Virtual Boutique",
+      description: "Experience the collection in Decentraland's Fashion Street District.",
+      enter: "Enter Decentraland",
+      coordinates: "Get Coordinates",
+    },
+    footer: {
+      tagline: "Eternal Elegance, Infinite Expression",
+      collection: "Collection",
+      about: "About",
+      connect: "Connect",
+      copyright: "© 2025 CHANEL × Decentraland. First luxury maison to offer authenticated phygital pairs.",
+    },
+  },
+  fr: {
+    nav: {
+      collection: "Collection",
+      phygital: "Phygital",
+      sustainability: "Durabilité",
+      boutique: "Boutique",
+      connect: "Connecter",
+      connected: "Connecté",
+    },
+    hero: {
+      slides: [
+        {
+          title: "Élégance Éternelle,\nExpression Infinie",
+          subtitle: "Double Vie",
+          description: "L'élégance intemporelle de Chanel rencontre l'innovation numérique.",
+        },
+        {
+          title: "La Petite Robe Noire\nExiste Partout Où Vous Êtes",
+          subtitle: "Mode Phygitale",
+          description: "Designs iconiques à travers les réalités physiques et virtuelles.",
+        },
+        {
+          title: "Possédez le Podium,\nMarchez Dans Deux Mondes",
+          subtitle: "Exclusivité Démocratisée",
+          description: "Positionnement ultra-premium pour les natifs du numérique.",
+        },
+        {
+          title: "Où l'Artisanat\nRencontre le Code",
+          subtitle: "100+ Ans d'Héritage",
+          description: "Mêmes ateliers, mêmes standards, nouvelle toile.",
+        },
+      ],
+      explore: "Explorer la Collection",
+      learn: "En Savoir Plus",
+    },
+    quote: "La petite robe noire existe maintenant partout où vous êtes",
+    phygital: {
+      subtitle: "Possédez le Podium, Marchez Dans Deux Mondes",
+      title: "Où l'Artisanat\nRencontre le Code",
+      description:
+        "Les éléments signature de Chanel rendus à travers les réalités numériques et physiques avec authentification NFT.",
+    },
+    collection: {
+      subtitle: "Exclusivité Démocratisée",
+      title: "La Collection",
+      digital: {
+        title: "Vêtements Numériques",
+        description: "Mode numérique exclusive pour votre avatar Decentraland.",
+      },
+      phygital: {
+        title: "Paires Phygitales",
+        description: "NFT numérique associé à une pièce physique exclusive.",
+        badge: "SIGNATURE",
+      },
+      limited: {
+        title: "Éditions Limitées",
+        description: "Drops ultra-exclusifs. Jamais plus de 2 000 pièces.",
+      },
+      view: "Voir la Collection",
+    },
+    proof: {
+      subtitle: "Votre Identité Numérique Mérite la Haute Couture",
+      title: "Preuve de Goût",
+      description: "La propriété NFT donne accès exclusif aux événements, drops et Fashion Week.",
+      benefits: [
+        "Accès exclusif aux événements",
+        "Priorité pour les futurs drops",
+        "Visionnage virtuel de la Fashion Week",
+      ],
+    },
+    sustainability: {
+      subtitle: "Le Luxe Qui Ne Coûte Pas la Terre",
+      title: "Innovation Durable",
+      description: "La mode numérique d'abord réduit la surproduction. Les pièces sur mesure éliminent le gaspillage.",
+      stats: {
+        carbon: "Neutre en carbone",
+        waste: "Déchets",
+        longevity: "Longévité",
+      },
+    },
+    boutique: {
+      title: "Visitez Notre Boutique Virtuelle",
+      description: "Découvrez la collection dans le Fashion Street District de Decentraland.",
+      enter: "Entrer dans Decentraland",
+      coordinates: "Obtenir les Coordonnées",
+    },
+    footer: {
+      tagline: "Élégance Éternelle, Expression Infinie",
+      collection: "Collection",
+      about: "À Propos",
+      connect: "Connecter",
+      copyright: "© 2025 CHANEL × Decentraland. Première maison de luxe à offrir des paires phygitales authentifiées.",
+    },
+  },
+}
+
+function CollectionSlideshow({ images, alt }: { images: string[]; alt: string }) {
+  const [currentIndex, setCurrentIndex] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % images.length)
+    }, 3000)
+    return () => clearInterval(timer)
+  }, [images.length])
+
+  return (
+    <div className="relative aspect-square bg-muted overflow-hidden rounded-sm group">
+      {images.map((image, index) => (
+        <img
+          key={index}
+          src={image || "/placeholder.svg"}
+          alt={`${alt} ${index + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+            index === currentIndex ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+        {images.map((_, index) => (
+          <div
+            key={index}
+            className={`h-1 rounded-full transition-all ${index === currentIndex ? "w-6 bg-white" : "w-1 bg-white/50"}`}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [walletConnected, setWalletConnected] = useState(false)
   const [darkMode, setDarkMode] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [language, setLanguage] = useState<"en" | "fr">("en")
 
-  const heroSlides = [
-    {
-      title: "Eternal Elegance,\nInfinite Expression",
-      subtitle: "Double Vie",
-      description:
-        "Chanel's timeless elegance meets digital innovation. Own iconic designs across both physical and virtual realities.",
-      image: "/elegant-chanel-fashion-model-in-metaverse-digital-.jpg",
-    },
-    {
-      title: "The Little Black Dress\nNow Exists Everywhere You Do",
-      subtitle: "Phygital Fashion",
-      description:
-        "Chanel's signature elements transcend physical limitations. Digital pieces paired with exclusive physical twins.",
-      image: "/chanel-tweed-jacket-digital-and-physical-side-by-s.jpg",
-    },
-    {
-      title: "Own the Runway,\nWalk Both Worlds",
-      subtitle: "Democratized Exclusivity",
-      description: "Making Chanel accessible to digital natives while maintaining ultra-premium positioning.",
-      image: "/chanel-physical-and-digital-fashion-twin-luxury-ha.jpg",
-    },
-    {
-      title: "Where Craftsmanship\nMeets Code",
-      subtitle: "100+ Years of Heritage",
-      description: "Same ateliers, same standards, new canvas. Chanel elegance transcends reality.",
-      image: "/chanel-digital-wearable-nft-fashion-metaverse-avat.jpg",
-    },
-  ]
+  const t = translations[language]
+
+  const collectionImages = {
+    digital: [
+      "/chanel-digital-wearable-nft-fashion-metaverse-avat.jpg",
+      "/chanel-digital-avatar-fashion-neon-lights-metavers.jpg",
+      "/chanel-virtual-reality-fashion-holographic-design.jpg",
+    ],
+    phygital: [
+      "/chanel-physical-and-digital-fashion-twin-luxury-ha.jpg",
+      "/chanel-tweed-jacket-digital-and-physical-side-by-s.jpg",
+      "/chanel-nfc-chip-authentication-luxury-fashion.jpg",
+    ],
+    limited: [
+      "/chanel-limited-edition-haute-couture-luxury-fashio.jpg",
+      "/chanel-exclusive-runway-fashion-paris-haute-coutur.jpg",
+      "/chanel-limited-edition-pearl-camellia-design.jpg",
+    ],
+  }
+
+  const heroSlides = t.hero.slides.map((slide, index) => ({
+    ...slide,
+    image: [
+      "/elegant-chanel-fashion-model-in-metaverse-digital-.jpg",
+      "/chanel-tweed-jacket-digital-and-physical-side-by-s.jpg",
+      "/chanel-physical-and-digital-fashion-twin-luxury-ha.jpg",
+      "/chanel-digital-wearable-nft-fashion-metaverse-avat.jpg",
+    ][index],
+  }))
 
   useEffect(() => {
     // Check system preference on mount
@@ -61,6 +284,10 @@ export default function Home() {
   const toggleDarkMode = () => {
     setDarkMode(!darkMode)
     document.documentElement.classList.toggle("dark")
+  }
+
+  const toggleLanguage = () => {
+    setLanguage((prev) => (prev === "en" ? "fr" : "en"))
   }
 
   const handleConnectWallet = () => {
@@ -121,17 +348,25 @@ export default function Home() {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-6">
               <a href="#collection" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
-                Collection
+                {t.nav.collection}
               </a>
               <a href="#phygital" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
-                Phygital
+                {t.nav.phygital}
               </a>
               <a href="#sustainability" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
-                Sustainability
+                {t.nav.sustainability}
               </a>
               <a href="#boutique" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
-                Boutique
+                {t.nav.boutique}
               </a>
+              <button
+                onClick={toggleLanguage}
+                className="p-2 hover:bg-accent rounded-md transition-colors flex items-center gap-1.5"
+                aria-label="Toggle language"
+              >
+                <Globe className="w-4 h-4" />
+                <span className="text-xs font-medium">{language.toUpperCase()}</span>
+              </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
@@ -146,12 +381,19 @@ export default function Home() {
                 className="gap-2"
               >
                 <Wallet className="w-4 h-4" />
-                {walletConnected ? "Connected" : "Connect"}
+                {walletConnected ? t.nav.connected : t.nav.connect}
               </Button>
             </div>
 
             {/* Mobile Menu Button */}
             <div className="flex md:hidden items-center gap-2">
+              <button
+                onClick={toggleLanguage}
+                className="p-2 hover:bg-accent rounded-md transition-colors"
+                aria-label="Toggle language"
+              >
+                <Globe className="w-5 h-5" />
+              </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
@@ -171,16 +413,16 @@ export default function Home() {
           <div className="md:hidden border-t border-border bg-background">
             <div className="px-6 py-6 space-y-4">
               <a href="#collection" className="block text-sm tracking-wide">
-                Collection
+                {t.nav.collection}
               </a>
               <a href="#phygital" className="block text-sm tracking-wide">
-                Phygital
+                {t.nav.phygital}
               </a>
               <a href="#sustainability" className="block text-sm tracking-wide">
-                Sustainability
+                {t.nav.sustainability}
               </a>
               <a href="#boutique" className="block text-sm tracking-wide">
-                Boutique
+                {t.nav.boutique}
               </a>
               <Button
                 variant={walletConnected ? "secondary" : "default"}
@@ -189,7 +431,7 @@ export default function Home() {
                 className="w-full gap-2"
               >
                 <Wallet className="w-4 h-4" />
-                {walletConnected ? "Connected" : "Connect Wallet"}
+                {walletConnected ? t.nav.connected : t.nav.connect}
               </Button>
             </div>
           </div>
@@ -226,14 +468,14 @@ export default function Home() {
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 animate-fade-in-up-delay-2">
                     <Button size="lg" className="min-w-[200px] bg-white text-black hover:bg-white/90">
-                      Explore Collection
+                      {t.hero.explore}
                     </Button>
                     <Button
                       size="lg"
                       variant="outline"
                       className="min-w-[200px] border-white/30 text-white hover:bg-white/10 bg-transparent"
                     >
-                      Learn More
+                      {t.hero.learn}
                     </Button>
                   </div>
                 </div>
@@ -282,7 +524,7 @@ export default function Home() {
       <section className="py-20 px-6 lg:px-8 bg-secondary/50">
         <div className="max-w-4xl mx-auto text-center">
           <p className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl leading-relaxed text-balance">
-            "The little black dress now exists everywhere you do"
+            "{t.quote}"
           </p>
         </div>
       </section>
@@ -292,22 +534,11 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">
-                Own the Runway, Walk Both Worlds
-              </p>
-              <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight">
-                Where Craftsmanship Meets Code
+              <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.phygital.subtitle}</p>
+              <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight whitespace-pre-line">
+                {t.phygital.title}
               </h2>
-              <div className="space-y-4 text-muted-foreground leading-relaxed">
-                <p>
-                  Chanel's signature elements—tweed, pearls, camellia, quilting—rendered in both faithful and
-                  fantastical interpretations across digital and physical realities.
-                </p>
-                <p>
-                  Each piece features NFT authentication certificates embedded via NFC chips, ensuring verifiable
-                  provenance.
-                </p>
-              </div>
+              <p className="text-muted-foreground leading-relaxed">{t.phygital.description}</p>
             </div>
             <div className="aspect-square bg-muted relative overflow-hidden rounded-sm">
               <img
@@ -324,67 +555,45 @@ export default function Home() {
       <section id="collection" className="py-24 px-6 lg:px-8 bg-accent/30">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 space-y-4">
-            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">Democratized Exclusivity</p>
-            <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl">The Collection</h2>
+            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.collection.subtitle}</p>
+            <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl">{t.collection.title}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Digital Wearables */}
             <Card className="p-8 space-y-6 bg-card hover:shadow-lg transition-shadow">
-              <div className="aspect-square bg-muted relative overflow-hidden rounded-sm">
-                <img
-                  src="/chanel-digital-wearable-nft-fashion-metaverse-avat.jpg"
-                  alt="Digital Wearables"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <CollectionSlideshow images={collectionImages.digital} alt="Digital Wearables" />
               <div className="space-y-4">
-                <h3 className="font-[family-name:var(--font-playfair)] text-2xl">Digital Wearables</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Exclusive digital fashion for your Decentraland avatar. Own iconic Chanel designs in the metaverse.
-                </p>
-                <Button className="w-full">View Collection</Button>
+                <h3 className="font-[family-name:var(--font-playfair)] text-2xl">{t.collection.digital.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{t.collection.digital.description}</p>
+                <Button className="w-full">{t.collection.view}</Button>
               </div>
             </Card>
 
             {/* Phygital Pairs */}
             <Card className="p-8 space-y-6 bg-primary text-primary-foreground hover:shadow-lg transition-shadow">
-              <div className="aspect-square bg-primary-foreground/10 relative overflow-hidden rounded-sm">
-                <img
-                  src="/chanel-physical-and-digital-fashion-twin-luxury-ha.jpg"
-                  alt="Phygital Pairs"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <CollectionSlideshow images={collectionImages.phygital} alt="Phygital Pairs" />
               <div className="space-y-4">
                 <div className="inline-block px-3 py-1 bg-primary-foreground/20 text-xs tracking-wider rounded-sm">
-                  SIGNATURE
+                  {t.collection.phygital.badge}
                 </div>
-                <h3 className="font-[family-name:var(--font-playfair)] text-2xl">Phygital Pairs</h3>
+                <h3 className="font-[family-name:var(--font-playfair)] text-2xl">{t.collection.phygital.title}</h3>
                 <p className="text-sm text-primary-foreground/80 leading-relaxed">
-                  Digital NFT paired with exclusive physical piece. Same ateliers, same standards, new canvas.
+                  {t.collection.phygital.description}
                 </p>
                 <Button variant="secondary" className="w-full">
-                  View Collection
+                  {t.collection.view}
                 </Button>
               </div>
             </Card>
 
             {/* Limited Editions */}
             <Card className="p-8 space-y-6 bg-card hover:shadow-lg transition-shadow">
-              <div className="aspect-square bg-muted relative overflow-hidden rounded-sm">
-                <img
-                  src="/chanel-limited-edition-haute-couture-luxury-fashio.jpg"
-                  alt="Limited Editions"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <CollectionSlideshow images={collectionImages.limited} alt="Limited Editions" />
               <div className="space-y-4">
-                <h3 className="font-[family-name:var(--font-playfair)] text-2xl">Limited Editions</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Ultra-exclusive drops. Never more than 2,000 of any design. Verifiable scarcity.
-                </p>
-                <Button className="w-full">View Collection</Button>
+                <h3 className="font-[family-name:var(--font-playfair)] text-2xl">{t.collection.limited.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{t.collection.limited.description}</p>
+                <Button className="w-full">{t.collection.view}</Button>
               </div>
             </Card>
           </div>
@@ -402,29 +611,18 @@ export default function Home() {
               />
             </div>
             <div className="space-y-6 order-1 md:order-2">
-              <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">
-                Your Digital Identity Deserves Couture
-              </p>
+              <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.proof.subtitle}</p>
               <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight">
-                Proof of Taste
+                {t.proof.title}
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                NFT ownership grants exclusive access to Decentraland events, future drops, and Paris Fashion Week
-                virtual viewing. Your collection tells your story.
-              </p>
+              <p className="text-muted-foreground leading-relaxed">{t.proof.description}</p>
               <div className="pt-4 space-y-3">
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-1.5 bg-primary mt-2 rounded-full" />
-                  <p className="text-sm">Exclusive event access</p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-1.5 bg-primary mt-2 rounded-full" />
-                  <p className="text-sm">Priority for future drops</p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-1.5 bg-primary mt-2 rounded-full" />
-                  <p className="text-sm">Virtual Fashion Week viewing</p>
-                </div>
+                {t.proof.benefits.map((benefit, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 bg-primary mt-2 rounded-full" />
+                    <p className="text-sm">{benefit}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -434,26 +632,23 @@ export default function Home() {
       {/* Sustainability */}
       <section id="sustainability" className="py-24 px-6 lg:px-8 bg-secondary/50">
         <div className="max-w-4xl mx-auto text-center space-y-8">
-          <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">Luxury That Doesn't Cost the Earth</p>
+          <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.sustainability.subtitle}</p>
           <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight">
-            Sustainable Innovation
+            {t.sustainability.title}
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Digital-first fashion reduces overproduction. Purchase digital first, claim physical within 12 months.
-            Made-to-order pieces eliminate waste.
-          </p>
+          <p className="text-lg text-muted-foreground leading-relaxed">{t.sustainability.description}</p>
           <div className="grid sm:grid-cols-3 gap-8 pt-8">
             <div className="space-y-2">
               <p className="text-4xl font-[family-name:var(--font-playfair)]">100%</p>
-              <p className="text-sm text-muted-foreground">Carbon-neutral</p>
+              <p className="text-sm text-muted-foreground">{t.sustainability.stats.carbon}</p>
             </div>
             <div className="space-y-2">
               <p className="text-4xl font-[family-name:var(--font-playfair)]">0</p>
-              <p className="text-sm text-muted-foreground">Waste</p>
+              <p className="text-sm text-muted-foreground">{t.sustainability.stats.waste}</p>
             </div>
             <div className="space-y-2">
               <p className="text-4xl font-[family-name:var(--font-playfair)]">∞</p>
-              <p className="text-sm text-muted-foreground">Longevity</p>
+              <p className="text-sm text-muted-foreground">{t.sustainability.stats.longevity}</p>
             </div>
           </div>
         </div>
@@ -470,24 +665,26 @@ export default function Home() {
               <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-16 w-auto rounded-sm" />
             </div>
             <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight relative z-10">
-              Visit Our Virtual Boutique
+              {t.boutique.title}
             </h2>
             <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto leading-relaxed relative z-10">
-              Experience the collection in Decentraland's Fashion Street District.
+              {t.boutique.description}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 relative z-10">
               <Link href="/waitlist">
                 <Button size="lg" variant="secondary" className="min-w-[200px]">
-                  Enter Decentraland
+                  {t.boutique.enter}
                 </Button>
               </Link>
-              <Button
-                size="lg"
-                variant="outline"
-                className="min-w-[200px] border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
-              >
-                Get Coordinates
-              </Button>
+              <a href="https://play.decentraland.org/" target="_blank" rel="noopener noreferrer">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="min-w-[200px] border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
+                >
+                  {t.boutique.coordinates}
+                </Button>
+              </a>
             </div>
           </Card>
         </div>
@@ -502,50 +699,50 @@ export default function Home() {
                 <span className="text-xs opacity-40">×</span>
                 <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-5 w-auto rounded-sm" />
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">Eternal Elegance, Infinite Expression</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">{t.footer.tagline}</p>
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-medium tracking-wide">Collection</h3>
+              <h3 className="text-sm font-medium tracking-wide">{t.footer.collection}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
                   <a href="#collection" className="hover:text-foreground transition-colors">
-                    Digital Wearables
+                    {t.collection.digital.title}
                   </a>
                 </li>
                 <li>
                   <a href="#collection" className="hover:text-foreground transition-colors">
-                    Phygital Pairs
+                    {t.collection.phygital.title}
                   </a>
                 </li>
                 <li>
                   <a href="#collection" className="hover:text-foreground transition-colors">
-                    Limited Editions
+                    {t.collection.limited.title}
                   </a>
                 </li>
               </ul>
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-medium tracking-wide">About</h3>
+              <h3 className="text-sm font-medium tracking-wide">{t.footer.about}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
                   <a href="#phygital" className="hover:text-foreground transition-colors">
-                    Phygital Concept
+                    {t.nav.phygital}
                   </a>
                 </li>
                 <li>
                   <a href="#sustainability" className="hover:text-foreground transition-colors">
-                    Sustainability
+                    {t.nav.sustainability}
                   </a>
                 </li>
                 <li>
                   <a href="#boutique" className="hover:text-foreground transition-colors">
-                    Virtual Boutique
+                    {t.nav.boutique}
                   </a>
                 </li>
               </ul>
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-medium tracking-wide">Connect</h3>
+              <h3 className="text-sm font-medium tracking-wide">{t.footer.connect}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
                   <a
@@ -576,9 +773,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-12 pt-8 border-t border-border text-center">
-            <p className="text-xs text-muted-foreground">
-              © 2025 CHANEL × Decentraland. First luxury maison to offer authenticated phygital pairs.
-            </p>
+            <p className="text-xs text-muted-foreground">{t.footer.copyright}</p>
           </div>
         </div>
       </footer>
