@@ -86,7 +86,7 @@ const translations = {
     boutique: {
       title: "Visit Our Virtual Boutique",
       description: "Experience the collection in Decentraland's Fashion Street District.",
-      enter: "Enter Decentraland",
+      enter: "Join Waitlist",
       coordinates: "Get Coordinates",
     },
     footer: {
@@ -180,7 +180,7 @@ const translations = {
     boutique: {
       title: "Visitez Notre Boutique Virtuelle",
       description: "Découvrez la collection dans le Fashion Street District de Decentraland.",
-      enter: "Entrer dans Decentraland",
+      enter: "Rejoignez la Liste d'Attente",
       coordinates: "Obtenir les Coordonnées",
     },
     footer: {
@@ -238,29 +238,29 @@ export default function Home() {
 
   const collectionImages = {
     digital: [
-      "/chanel-digital-wearable-nft-fashion-metaverse-avat.jpg",
-      "/chanel-digital-avatar-fashion-neon-lights-metavers.jpg",
-      "/chanel-virtual-reality-fashion-holographic-design.jpg",
+      "/chanel-black-tweed-jacket-3d-digital-fashion-nft.jpg",
+      "/chanel-digital-tweed-jacket-nft.jpg",
+      "/chanel-quilted-handbag-digital-3d-metaverse-fashio.jpg",
     ],
     phygital: [
-      "/chanel-physical-and-digital-fashion-twin-luxury-ha.jpg",
-      "/chanel-tweed-jacket-digital-and-physical-side-by-s.jpg",
-      "/chanel-nfc-chip-authentication-luxury-fashion.jpg",
+      "/chanel-suit-phygital-nfc-chip.jpg",
+      "/holographic-pearl-necklace-digital-fashion.jpg",
+      "/chanel-pearl-jewelry-phygital.jpg",
     ],
     limited: [
-      "/chanel-limited-edition-haute-couture-luxury-fashio.jpg",
-      "/chanel-exclusive-runway-fashion-paris-haute-coutur.jpg",
-      "/chanel-limited-edition-pearl-camellia-design.jpg",
+      "/chanel-evening-wear-luxury-nft.jpg",
+      "/chanel-decentraland-collaboration-fashion-show.jpg",
+      "/luxury-fashion-metaverse-chanel.jpg",
     ],
   }
 
   const heroSlides = t.hero.slides.map((slide, index) => ({
     ...slide,
     image: [
-      "/elegant-chanel-fashion-model-in-metaverse-digital-.jpg",
-      "/chanel-tweed-jacket-digital-and-physical-side-by-s.jpg",
-      "/chanel-physical-and-digital-fashion-twin-luxury-ha.jpg",
-      "/chanel-digital-wearable-nft-fashion-metaverse-avat.jpg",
+      "/chanel-evening-wear-luxury-nft.jpg",
+      "/chanel-metaverse-boutique-interior.jpg",
+      "/chanel-decentraland-collaboration-fashion-show.jpg",
+      "/luxury-fashion-metaverse-chanel.jpg",
     ][index],
   }))
 
@@ -374,15 +374,12 @@ export default function Home() {
               >
                 {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
-              <Button
-                variant={walletConnected ? "secondary" : "default"}
-                size="sm"
-                onClick={handleConnectWallet}
-                className="gap-2"
-              >
-                <Wallet className="w-4 h-4" />
-                {walletConnected ? t.nav.connected : t.nav.connect}
-              </Button>
+              <Link href="/connect-wallet">
+                <Button variant="default" size="sm" className="gap-2">
+                  <Wallet className="w-4 h-4" />
+                  {t.nav.connect}
+                </Button>
+              </Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -424,15 +421,12 @@ export default function Home() {
               <a href="#boutique" className="block text-sm tracking-wide">
                 {t.nav.boutique}
               </a>
-              <Button
-                variant={walletConnected ? "secondary" : "default"}
-                size="sm"
-                onClick={handleConnectWallet}
-                className="w-full gap-2"
-              >
-                <Wallet className="w-4 h-4" />
-                {walletConnected ? t.nav.connected : t.nav.connect}
-              </Button>
+              <Link href="/connect-wallet" className="w-full">
+                <Button variant="default" size="sm" className="w-full gap-2">
+                  <Wallet className="w-4 h-4" />
+                  {t.nav.connect}
+                </Button>
+              </Link>
             </div>
           </div>
         )}
@@ -542,7 +536,7 @@ export default function Home() {
             </div>
             <div className="aspect-square bg-muted relative overflow-hidden rounded-sm">
               <img
-                src="/chanel-tweed-jacket-digital-and-physical-side-by-s.jpg"
+                src="/chanel-suit-phygital-nfc-chip.jpg"
                 alt="Phygital Concept"
                 className="w-full h-full object-cover"
               />
@@ -606,7 +600,7 @@ export default function Home() {
             <div className="aspect-square bg-muted relative overflow-hidden rounded-sm order-2 md:order-1">
               <img
                 src="/luxury-nft-authentication-certificate-chanel-digit.jpg"
-                alt="NFT Authentication"
+                alt="NFT Authentication Certificate"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -658,10 +652,17 @@ export default function Home() {
       <section id="boutique" className="py-24 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <Card className="p-12 md:p-16 bg-primary text-primary-foreground text-center space-y-8 relative overflow-hidden">
-            <div className="absolute top-8 right-8 opacity-20">
+            <div className="absolute inset-0 opacity-10">
+              <img
+                src="/chanel-metaverse-boutique-interior.jpg"
+                alt="Virtual Boutique Background"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute top-8 right-8 opacity-20 z-10">
               <img src="/chanel-logo.png" alt="Chanel" className="h-20 w-auto invert" />
             </div>
-            <div className="absolute bottom-8 left-8 opacity-20">
+            <div className="absolute bottom-8 left-8 opacity-20 z-10">
               <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-16 w-auto rounded-sm" />
             </div>
             <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight relative z-10">

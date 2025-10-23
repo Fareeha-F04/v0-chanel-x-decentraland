@@ -282,8 +282,15 @@ export default function WaitlistPage() {
         <div className="max-w-2xl mx-auto w-full">
           {!submitted ? (
             <Card className="p-8 md:p-12 space-y-8">
+              <div className="absolute inset-0 opacity-5 rounded-lg overflow-hidden">
+                <img
+                  src="/chanel-digital-avatar-luxury-fashion.jpg"
+                  alt="Background"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               {/* Header */}
-              <div className="text-center space-y-4">
+              <div className="text-center space-y-4 relative z-10">
                 <div className="flex items-center justify-center gap-3 mb-6">
                   <img src="/chanel-logo.png" alt="Chanel" className="h-10 w-auto dark:invert" />
                   <span className="text-xs opacity-40">×</span>
@@ -297,7 +304,7 @@ export default function WaitlistPage() {
               </div>
 
               {/* Form */}
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label htmlFor="firstName" className="text-sm font-medium">
@@ -369,7 +376,10 @@ export default function WaitlistPage() {
             </Card>
           ) : (
             <Card className="p-8 md:p-12 text-center space-y-8">
-              <div className="space-y-4">
+              <div className="absolute inset-0 opacity-5 rounded-lg overflow-hidden">
+                <img src="/chanel-nft-collection-display.jpg" alt="Background" className="w-full h-full object-cover" />
+              </div>
+              <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-center gap-3 mb-6">
                   <img src="/chanel-logo.png" alt="Chanel" className="h-10 w-auto dark:invert" />
                   <span className="text-xs opacity-40">×</span>
@@ -391,7 +401,7 @@ export default function WaitlistPage() {
                 </h2>
                 <p className="text-muted-foreground leading-relaxed max-w-md mx-auto">{t.success.description}</p>
               </div>
-              <div className="pt-4">
+              <div className="pt-4 relative z-10">
                 <Link href="/">
                   <Button size="lg" variant="outline" className="min-w-[200px] bg-transparent">
                     {t.success.return}
@@ -405,15 +415,32 @@ export default function WaitlistPage() {
           <div className="mt-12 text-center space-y-6">
             <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.benefits.title}</p>
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="space-y-2">
+              <div className="space-y-3">
+                <div className="aspect-square bg-muted rounded-sm overflow-hidden mb-3">
+                  <img src="/chanel-vip-access-card.jpg" alt="Early Access" className="w-full h-full object-cover" />
+                </div>
                 <p className="font-[family-name:var(--font-playfair)] text-xl">{t.benefits.early.title}</p>
                 <p className="text-sm text-muted-foreground">{t.benefits.early.description}</p>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3">
+                <div className="aspect-square bg-muted rounded-sm overflow-hidden mb-3">
+                  <img
+                    src="/chanel-behind-scenes-atelier.jpg"
+                    alt="Exclusive Updates"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
                 <p className="font-[family-name:var(--font-playfair)] text-xl">{t.benefits.updates.title}</p>
                 <p className="text-sm text-muted-foreground">{t.benefits.updates.description}</p>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3">
+                <div className="aspect-square bg-muted rounded-sm overflow-hidden mb-3">
+                  <img
+                    src="/chanel-exclusive-member-benefits.jpg"
+                    alt="Special Offers"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
                 <p className="font-[family-name:var(--font-playfair)] text-xl">{t.benefits.offers.title}</p>
                 <p className="text-sm text-muted-foreground">{t.benefits.offers.description}</p>
               </div>
