@@ -161,3 +161,105 @@
 .animate-fade-in-up-delay-2 {
   animation: fade-in-up 1s ease-out 0.4s both;
 }
+
+/* Adding golden sparkle effects for completed actions */
+@keyframes golden-sparkle {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3), 0 0 20px rgba(255, 215, 0, 0.2), 0 0 30px rgba(255, 215, 0, 0.1), inset
+      0 0 10px rgba(255, 215, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.2), inset
+      0 0 15px rgba(255, 215, 0, 0.2);
+  }
+}
+
+@keyframes golden-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes golden-particle {
+  0% {
+    transform: translateY(0) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
+}
+
+.golden-sparkle-effect {
+  position: relative;
+  animation: golden-sparkle 3s ease-in-out infinite;
+}
+
+.golden-sparkle-effect::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+  background-size: 200% 100%;
+  animation: golden-shimmer 3s linear infinite;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.golden-sparkle-effect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: golden-sparkle 2s ease-in-out infinite alternate;
+}
+
+/* Golden sparkle particles */
+.golden-particles {
+  position: relative;
+  overflow: hidden;
+}
+
+.golden-particles::before,
+.golden-particles::after {
+  content: "✨";
+  position: absolute;
+  font-size: 12px;
+  color: gold;
+  animation: golden-particle 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.golden-particles::before {
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.golden-particles::after {
+  right: 20%;
+  animation-delay: 2s;
+}
+
+/* Button golden sparkle effect */
+.golden-button {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, transparent 50%, rgba(255, 215, 0, 0.1) 100%);
+  background-size: 200% 200%;
+  animation: golden-shimmer 3s ease infinite;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3), 0 0 25px rgba(255, 215, 0, 0.2), inset 0 0 10px rgba(255, 215, 0, 0.1);
+}
+
+.golden-button:hover {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 35px rgba(255, 215, 0, 0.3), inset 0 0 15px rgba(255, 215, 0, 0.2);
+}

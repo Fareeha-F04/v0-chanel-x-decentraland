@@ -20,11 +20,11 @@ const translations = {
       slides: [
         {
           title: "Eternal Elegance,\nInfinite Expression",
-          subtitle: "Double Vie",
+          subtitle: "Collection",
           description: "Chanel's timeless elegance meets digital innovation.",
         },
         {
-          title: "The Little Black Dress\nNow Exists Everywhere You Do",
+          title: "The Little Black Dress\nNow Exists Everywhere",
           subtitle: "Phygital Fashion",
           description: "Iconic designs across physical and virtual realities.",
         },
@@ -110,12 +110,12 @@ const translations = {
       slides: [
         {
           title: "Élégance Éternelle,\nExpression Infinie",
-          subtitle: "Double Vie",
+          subtitle: "Collection",
           description: "L'élégance intemporelle de Chanel rencontre l'innovation numérique.",
         },
         {
-          title: "La Petite Robe Noire\nExiste Partout Où Vous Êtes",
-          subtitle: "Mode Phygitale",
+          title: "La Petite Robe Noire\nExiste Partout",
+          subtitle: "Phygital Fashion",
           description: "Designs iconiques à travers les réalités physiques et virtuelles.",
         },
         {
@@ -460,17 +460,21 @@ export default function Home() {
                   <p className="text-lg md:text-xl opacity-90 leading-relaxed max-w-3xl mx-auto text-pretty animate-fade-in-up-delay">
                     {slide.description}
                   </p>
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 animate-fade-in-up-delay-2">
-                    <Button size="lg" className="min-w-[200px] bg-white text-black hover:bg-white/90">
-                      {t.hero.explore}
-                    </Button>
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      className="min-w-[200px] border-white/30 text-white hover:bg-white/10 bg-transparent"
-                    >
-                      {t.hero.learn}
-                    </Button>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <a href="#collection">
+                      <Button size="lg" className="min-w-[200px] bg-white text-black hover:bg-white/90">
+                        {t.hero.explore}
+                      </Button>
+                    </a>
+                    <a href="#proof">
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        className="min-w-[200px] border-white/30 text-white hover:bg-white/10 bg-transparent"
+                      >
+                        {t.hero.learn}
+                      </Button>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -594,7 +598,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-24 px-6 lg:px-8">
+      {/* Proof of Taste */}
+      <section id="proof" className="py-24 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="aspect-square bg-muted relative overflow-hidden rounded-sm order-2 md:order-1">
