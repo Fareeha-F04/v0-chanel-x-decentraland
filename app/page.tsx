@@ -462,7 +462,10 @@ export default function Home() {
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
                     <a href="#collection">
-                      <Button size="lg" className="min-w-[200px] bg-white text-black hover:bg-white/90">
+                      <Button
+                        size="lg"
+                        className="min-w-[200px] bg-white text-black hover:bg-white/90 hover:shadow-[0_8px_30px_rgb(255,255,255,0.4)] transition-all duration-300"
+                      >
                         {t.hero.explore}
                       </Button>
                     </a>
@@ -470,7 +473,7 @@ export default function Home() {
                       <Button
                         size="lg"
                         variant="outline"
-                        className="min-w-[200px] border-white/30 text-white hover:bg-white/10 bg-transparent"
+                        className="min-w-[200px] border-white/30 text-white hover:bg-white/10 bg-transparent hover:shadow-[0_8px_30px_rgb(255,255,255,0.3)] transition-all duration-300"
                       >
                         {t.hero.learn}
                       </Button>
@@ -731,12 +734,22 @@ export default function Home() {
               <h3 className="text-sm font-medium tracking-wide">{t.footer.about}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <a href="#phygital" className="hover:text-foreground transition-colors">
+                  <a
+                    href="#phygital"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground transition-colors"
+                  >
                     {t.nav.phygital}
                   </a>
                 </li>
                 <li>
-                  <a href="#sustainability" className="hover:text-foreground transition-colors">
+                  <a
+                    href="#sustainability"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground transition-colors"
+                  >
                     {t.nav.sustainability}
                   </a>
                 </li>

@@ -263,3 +263,48 @@
 .golden-button:hover {
   box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 35px rgba(255, 215, 0, 0.3), inset 0 0 15px rgba(255, 215, 0, 0.2);
 }
+
+/* Adding elegant hover effects for all clickable buttons and links */
+@layer components {
+  /* Button hover effects with subtle shadow */
+  button,
+  a[href],
+  [role="button"] {
+    cursor: pointer !important;
+    transition: all 0.3s ease;
+  }
+
+  button:hover,
+  a[href]:hover,
+  [role="button"]:hover {
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+    transform: translateY(-1px);
+  }
+
+  /* Dark mode hover effects */
+  .dark button:hover,
+  .dark a[href]:hover,
+  .dark [role="button"]:hover {
+    filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.1));
+  }
+
+  /* Specific button component hover enhancements */
+  button[class*="bg-"]:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .dark button[class*="bg-"]:hover {
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.08);
+  }
+
+  /* Navigation and link hover effects */
+  nav a:hover,
+  a[class*="text-"]:hover {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark nav a:hover,
+  .dark a[class*="text-"]:hover {
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.15);
+  }
+}
