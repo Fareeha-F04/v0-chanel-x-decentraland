@@ -213,16 +213,23 @@ function CollectionSlideshow({ images, alt }: { images: string[]; alt: string })
           width={600}
           height={600}
           loading={index === 0 ? "eager" : "lazy"}
+          fetchPriority={index === 0 ? "high" : "auto"}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
             index === currentIndex ? "opacity-100" : "opacity-0"
           }`}
         />
       ))}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+      <div
+        className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5"
+        role="group"
+        aria-label="Slideshow indicators"
+      >
         {images.map((_, index) => (
           <div
             key={index}
             className={`h-1 rounded-full transition-all ${index === currentIndex ? "w-6 bg-white" : "w-1 bg-white/50"}`}
+            aria-label={`Slide ${index + 1}`}
+            aria-current={index === currentIndex}
           />
         ))}
       </div>
@@ -274,7 +281,6 @@ export default function Home() {
   useEffect(() => {
     setMounted(true)
     if (typeof window !== "undefined") {
-      // Load dark mode preference
       const savedDarkMode = localStorage.getItem("chanel-darkMode")
       const isDark = savedDarkMode
         ? savedDarkMode === "true"
@@ -284,7 +290,6 @@ export default function Home() {
         document.documentElement.classList.add("dark")
       }
 
-      // Load language preference
       const savedLanguage = localStorage.getItem("chanel-language")
       if (savedLanguage === "en" || savedLanguage === "fr") {
         setLanguage(savedLanguage)
@@ -299,15 +304,12 @@ export default function Home() {
       const currentScrollY = window.scrollY
 
       if (currentScrollY < 10) {
-        // Always show nav at top of page
         setShowNav(true)
       } else if (currentScrollY > lastScrollY) {
-        // Scrolling down - hide nav unless hovering
         if (!isHoveringTop) {
           setShowNav(false)
         }
       } else {
-        // Scrolling up - show nav
         setShowNav(true)
       }
 
@@ -321,18 +323,24 @@ export default function Home() {
   useEffect(() => {
     if (!mounted) return
 
+    let timeoutId: NodeJS.Timeout
     const handleMouseMove = (e: MouseEvent) => {
-      // Show nav if cursor is within 100px of top
-      if (e.clientY < 100) {
-        setIsHoveringTop(true)
-        setShowNav(true)
-      } else {
-        setIsHoveringTop(false)
-      }
+      clearTimeout(timeoutId)
+      timeoutId = setTimeout(() => {
+        if (e.clientY < 100) {
+          setIsHoveringTop(true)
+          setShowNav(true)
+        } else {
+          setIsHoveringTop(false)
+        }
+      }, 50)
     }
 
-    window.addEventListener("mousemove", handleMouseMove)
-    return () => window.removeEventListener("mousemove", handleMouseMove)
+    window.addEventListener("mousemove", handleMouseMove, { passive: true })
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove)
+      clearTimeout(timeoutId)
+    }
   }, [mounted])
 
   const toggleDarkMode = () => {
@@ -369,7 +377,7 @@ export default function Home() {
 
     const slideInterval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
-    }, 5000) // Auto-advance every 5 seconds
+    }, 5000)
 
     return () => clearInterval(slideInterval)
   }, [mounted, heroSlides.length])
@@ -430,7 +438,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Navigation */}
       <nav
         className={`sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border transition-transform duration-300 ${
           showNav ? "translate-y-0" : "-translate-y-full"
@@ -452,7 +459,6 @@ export default function Home() {
               />
             </div>
 
-            {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-6">
               <a href="#collection" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
                 {t.nav.collection}
@@ -493,7 +499,6 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Mobile Menu Button */}
             <div className="flex md:hidden items-center gap-2">
               <button
                 onClick={toggleLanguage}
@@ -516,6 +521,7 @@ export default function Home() {
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? (
                   <X className="w-6 h-6" aria-hidden="true" />
@@ -527,7 +533,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border bg-background">
             <div className="px-6 py-6 space-y-4">
@@ -555,7 +560,6 @@ export default function Home() {
       </nav>
 
       <section className="relative h-screen overflow-hidden">
-        {/* Slides */}
         <div className="relative h-full">
           {heroSlides.map((slide, index) => (
             <div
@@ -563,8 +567,8 @@ export default function Home() {
               className={`absolute inset-0 transition-opacity duration-1000 ${
                 index === currentSlide ? "opacity-100" : "opacity-0"
               }`}
+              aria-hidden={index !== currentSlide}
             >
-              {/* Background Image */}
               <div className="absolute inset-0">
                 <img
                   src={slide.image || "/placeholder.svg"}
@@ -578,7 +582,6 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
               </div>
 
-              {/* Content */}
               <div className="relative h-full flex items-center justify-center px-6 lg:px-8">
                 <div className="max-w-5xl mx-auto text-center space-y-8 text-white">
                   <div className="space-y-6">
@@ -612,21 +615,13 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Chanel Logo Overlay */}
-              <div className="absolute top-8 left-8 bg-white/10 backdrop-blur-sm p-4 rounded-sm">
-                <img
-                  src="/chanel-logo.png"
-                  alt="Chanel"
-                  className="h-10 md:h-12 w-auto invert"
-                  width={120}
-                  height={48}
-                />
+              <div className="absolute top-8 left-8 bg-white/10 backdrop-blur-sm p-4 rounded-sm" aria-hidden="true">
+                <img src="/chanel-logo.png" alt="" className="h-10 md:h-12 w-auto invert" width={120} height={48} />
               </div>
             </div>
           ))}
         </div>
 
-        {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
           className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full transition-all text-white"
@@ -643,7 +638,6 @@ export default function Home() {
         </button>
       </section>
 
-      {/* Key Message */}
       <section className="py-20 px-6 lg:px-8 bg-secondary/50">
         <div className="max-w-4xl mx-auto text-center">
           <p className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl leading-relaxed text-balance">
@@ -652,7 +646,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Phygital Concept */}
       <section id="phygital" className="py-24 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -677,7 +670,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Collection Tiers */}
       <section id="collection" className="py-24 px-6 lg:px-8 bg-accent/30">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 space-y-4">
@@ -686,7 +678,6 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {/* Digital Wearables */}
             <Card className="p-8 space-y-6 bg-card hover:shadow-lg transition-shadow">
               <CollectionSlideshow images={collectionImages.digital} alt="Digital Wearables" />
               <div className="space-y-4">
@@ -696,7 +687,6 @@ export default function Home() {
               </div>
             </Card>
 
-            {/* Phygital Pairs */}
             <Card className="p-8 space-y-6 bg-primary text-primary-foreground hover:shadow-lg transition-shadow">
               <CollectionSlideshow images={collectionImages.phygital} alt="Phygital Pairs" />
               <div className="space-y-4">
@@ -713,7 +703,6 @@ export default function Home() {
               </div>
             </Card>
 
-            {/* Limited Editions */}
             <Card className="p-8 space-y-6 bg-card hover:shadow-lg transition-shadow">
               <CollectionSlideshow images={collectionImages.limited} alt="Limited Editions" />
               <div className="space-y-4">
@@ -726,7 +715,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Proof of Taste */}
       <section id="proof" className="py-24 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -759,7 +747,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Sustainability */}
       <section id="sustainability" className="py-24 px-6 lg:px-8 bg-secondary/50">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.sustainability.subtitle}</p>
@@ -784,7 +771,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Virtual Boutique CTA */}
       <section id="boutique" className="py-24 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <Card className="p-12 md:p-16 bg-primary text-primary-foreground text-center space-y-8 relative overflow-hidden">
@@ -801,7 +787,7 @@ export default function Home() {
             <div className="absolute top-8 right-8 opacity-20 z-10">
               <img
                 src="/chanel-logo.png"
-                alt="Chanel"
+                alt=""
                 className="h-20 w-auto invert"
                 width={200}
                 height={80}
@@ -811,7 +797,7 @@ export default function Home() {
             <div className="absolute bottom-8 left-8 opacity-20 z-10">
               <img
                 src="/decentraland-logo.jpg"
-                alt="Decentraland"
+                alt=""
                 className="h-16 w-auto rounded-sm"
                 width={160}
                 height={64}

@@ -140,7 +140,6 @@ export default function ConnectWallet() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      // Load dark mode preference
       const savedDarkMode = localStorage.getItem("chanel-darkMode")
       const isDark = savedDarkMode
         ? savedDarkMode === "true"
@@ -150,7 +149,6 @@ export default function ConnectWallet() {
         document.documentElement.classList.add("dark")
       }
 
-      // Load language preference
       const savedLanguage = localStorage.getItem("chanel-language")
       if (savedLanguage === "en" || savedLanguage === "fr") {
         setLanguage(savedLanguage)
@@ -178,7 +176,6 @@ export default function ConnectWallet() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsConnecting(true)
-    // Simulate connection
     await new Promise((resolve) => setTimeout(resolve, 2000))
     setIsConnecting(false)
     setIsConnected(true)
@@ -226,11 +223,23 @@ export default function ConnectWallet() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Updated Link with Back Arrow */}
-            <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-              <ArrowLeft className="w-5 h-5" />
-              <img src="/chanel-logo.png" alt="Chanel" className="h-8 w-auto dark:invert" />
-              <span className="text-xs opacity-40">×</span>
-              <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-6 w-auto rounded-sm" />
+            <Link
+              href="/"
+              className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+              aria-label="Back to home"
+            >
+              <ArrowLeft className="w-5 h-5" aria-hidden="true" />
+              <img src="/chanel-logo.png" alt="Chanel" className="h-8 w-auto dark:invert" width={80} height={32} />
+              <span className="text-xs opacity-40" aria-hidden="true">
+                ×
+              </span>
+              <img
+                src="/decentraland-logo.jpg"
+                alt="Decentraland"
+                className="h-6 w-auto rounded-sm"
+                width={60}
+                height={24}
+              />
             </Link>
 
             {/* Desktop Navigation */}
@@ -253,17 +262,21 @@ export default function ConnectWallet() {
               <button
                 onClick={toggleLanguage}
                 className="p-2 hover:bg-accent rounded-md transition-colors flex items-center gap-1.5"
-                aria-label="Toggle language"
+                aria-label={`Switch to ${language === "en" ? "French" : "English"}`}
               >
-                <Globe className="w-4 h-4" />
+                <Globe className="w-4 h-4" aria-hidden="true" />
                 <span className="text-xs font-medium">{language.toUpperCase()}</span>
               </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label="Toggle dark mode"
+                aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
               >
-                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                {darkMode ? (
+                  <Sun className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Moon className="w-4 h-4" aria-hidden="true" />
+                )}
               </button>
             </div>
 
@@ -272,19 +285,31 @@ export default function ConnectWallet() {
               <button
                 onClick={toggleLanguage}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label="Toggle language"
+                aria-label={`Switch to ${language === "en" ? "French" : "English"}`}
               >
-                <Globe className="w-5 h-5" />
+                <Globe className="w-5 h-5" aria-hidden="true" />
               </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label="Toggle dark mode"
+                aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
               >
-                {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+                {darkMode ? (
+                  <Sun className="w-5 h-5" aria-hidden="true" />
+                ) : (
+                  <Moon className="w-5 h-5" aria-hidden="true" />
+                )}
               </button>
-              <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? (
+                  <X className="w-6 h-6" aria-hidden="true" />
+                ) : (
+                  <Menu className="w-6 h-6" aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>
@@ -316,8 +341,13 @@ export default function ConnectWallet() {
         <div className="absolute inset-0 opacity-10">
           <img
             src="/chanel-wallet-connection-hero.jpg"
-            alt="Background"
+            alt=""
             className="w-full h-full object-cover"
+            width={1920}
+            height={600}
+            loading="eager"
+            fetchPriority="high"
+            aria-hidden="true"
             onError={(e) => {
               const target = e.target as HTMLImageElement
               target.src = "/luxury-digital-wallet-blockchain-connection.jpg"
@@ -452,6 +482,9 @@ export default function ConnectWallet() {
                           src={benefitImages[index] || "/placeholder.svg"}
                           alt={benefit.title}
                           className="w-full h-full object-cover"
+                          width={600}
+                          height={400}
+                          loading="lazy"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement
                             target.src = `/placeholder.svg?height=400&width=600&query=${benefitImageQueries[index]}`
@@ -460,7 +493,10 @@ export default function ConnectWallet() {
                         <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent" />
                       </div>
                       <div className="p-6 space-y-3">
-                        <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                        <div
+                          className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center"
+                          aria-hidden="true"
+                        >
                           <Wallet className="w-5 h-5 text-primary" />
                         </div>
                         <h4 className="font-[family-name:var(--font-playfair)] text-xl">{benefit.title}</h4>
