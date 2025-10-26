@@ -219,23 +219,11 @@ export default function WaitlistPage() {
       <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
-            <Link
-              href="/"
-              className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-              aria-label="Back to home"
-            >
-              <ArrowLeft className="w-5 h-5" aria-hidden="true" />
-              <img src="/chanel-logo.png" alt="Chanel" className="h-8 w-auto dark:invert" width={80} height={32} />
-              <span className="text-xs opacity-40" aria-hidden="true">
-                ×
-              </span>
-              <img
-                src="/decentraland-logo.jpg"
-                alt="Decentraland"
-                className="h-6 w-auto rounded-sm"
-                width={60}
-                height={24}
-              />
+            <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+              <ArrowLeft className="w-5 h-5" />
+              <img src="/chanel-logo.png" alt="Chanel" className="h-8 w-auto dark:invert" />
+              <span className="text-xs opacity-40">×</span>
+              <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-6 w-auto rounded-sm" />
             </Link>
 
             {/* Desktop Navigation */}
@@ -258,21 +246,17 @@ export default function WaitlistPage() {
               <button
                 onClick={toggleLanguage}
                 className="p-2 hover:bg-accent rounded-md transition-colors flex items-center gap-1.5"
-                aria-label={`Switch to ${language === "en" ? "French" : "English"}`}
+                aria-label="Toggle language"
               >
-                <Globe className="w-4 h-4" aria-hidden="true" />
+                <Globe className="w-4 h-4" />
                 <span className="text-xs font-medium">{language.toUpperCase()}</span>
               </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
+                aria-label="Toggle dark mode"
               >
-                {darkMode ? (
-                  <Sun className="w-4 h-4" aria-hidden="true" />
-                ) : (
-                  <Moon className="w-4 h-4" aria-hidden="true" />
-                )}
+                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
             </div>
 
@@ -281,31 +265,19 @@ export default function WaitlistPage() {
               <button
                 onClick={toggleLanguage}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label={`Switch to ${language === "en" ? "French" : "English"}`}
+                aria-label="Toggle language"
               >
-                <Globe className="w-5 h-5" aria-hidden="true" />
+                <Globe className="w-5 h-5" />
               </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
+                aria-label="Toggle dark mode"
               >
-                {darkMode ? (
-                  <Sun className="w-5 h-5" aria-hidden="true" />
-                ) : (
-                  <Moon className="w-5 h-5" aria-hidden="true" />
-                )}
+                {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </button>
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={mobileMenuOpen}
-              >
-                {mobileMenuOpen ? (
-                  <X className="w-6 h-6" aria-hidden="true" />
-                ) : (
-                  <Menu className="w-6 h-6" aria-hidden="true" />
-                )}
+              <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
           </div>
@@ -341,33 +313,15 @@ export default function WaitlistPage() {
                   src="/chanel-digital-avatar-luxury-fashion.jpg"
                   alt="Luxury digital fashion background"
                   className="w-full h-full object-cover"
-                  width={800}
-                  height={600}
-                  loading="lazy"
                   onError={handleImageError}
-                  aria-hidden="true"
                 />
               </div>
               {/* Header */}
               <div className="text-center space-y-4 relative z-10">
                 <div className="flex items-center justify-center gap-3 mb-6">
-                  <img
-                    src="/chanel-logo.png"
-                    alt="Chanel"
-                    className="h-10 w-auto dark:invert"
-                    width={100}
-                    height={40}
-                  />
-                  <span className="text-xs opacity-40" aria-hidden="true">
-                    ×
-                  </span>
-                  <img
-                    src="/decentraland-logo.jpg"
-                    alt="Decentraland"
-                    className="h-8 w-auto rounded-sm"
-                    width={80}
-                    height={32}
-                  />
+                  <img src="/chanel-logo.png" alt="Chanel" className="h-10 w-auto dark:invert" />
+                  <span className="text-xs opacity-40">×</span>
+                  <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-8 w-auto rounded-sm" />
                 </div>
                 <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.header.subtitle}</p>
                 <h1 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl leading-tight">
@@ -454,32 +408,14 @@ export default function WaitlistPage() {
                   src="/chanel-nft-collection-display.jpg"
                   alt="NFT collection display"
                   className="w-full h-full object-cover"
-                  width={800}
-                  height={600}
-                  loading="lazy"
                   onError={handleImageError}
-                  aria-hidden="true"
                 />
               </div>
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-center gap-3 mb-6">
-                  <img
-                    src="/chanel-logo.png"
-                    alt="Chanel"
-                    className="h-10 w-auto dark:invert"
-                    width={100}
-                    height={40}
-                  />
-                  <span className="text-xs opacity-40" aria-hidden="true">
-                    ×
-                  </span>
-                  <img
-                    src="/decentraland-logo.jpg"
-                    alt="Decentraland"
-                    className="h-8 w-auto rounded-sm"
-                    width={80}
-                    height={32}
-                  />
+                  <img src="/chanel-logo.png" alt="Chanel" className="h-10 w-auto dark:invert" />
+                  <span className="text-xs opacity-40">×</span>
+                  <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-8 w-auto rounded-sm" />
                 </div>
                 <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
                   <svg
@@ -517,9 +453,6 @@ export default function WaitlistPage() {
                     src="/chanel-vip-access-card.jpg"
                     alt="Early Access VIP card"
                     className="w-full h-full object-cover"
-                    width={400}
-                    height={400}
-                    loading="lazy"
                     onError={handleImageError}
                   />
                 </div>
@@ -532,9 +465,6 @@ export default function WaitlistPage() {
                     src="/chanel-behind-scenes-atelier.jpg"
                     alt="Behind the scenes atelier"
                     className="w-full h-full object-cover"
-                    width={400}
-                    height={400}
-                    loading="lazy"
                     onError={handleImageError}
                   />
                 </div>
@@ -547,9 +477,6 @@ export default function WaitlistPage() {
                     src="/chanel-exclusive-member-benefits.jpg"
                     alt="Exclusive member benefits"
                     className="w-full h-full object-cover"
-                    width={400}
-                    height={400}
-                    loading="lazy"
                     onError={handleImageError}
                   />
                 </div>
@@ -567,15 +494,9 @@ export default function WaitlistPage() {
           <div className="grid md:grid-cols-4 gap-12">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <img src="/chanel-logo.png" alt="Chanel" className="h-6 w-auto dark:invert" width={60} height={24} />
+                <img src="/chanel-logo.png" alt="Chanel" className="h-6 w-auto dark:invert" />
                 <span className="text-xs opacity-40">×</span>
-                <img
-                  src="/decentraland-logo.jpg"
-                  alt="Decentraland"
-                  className="h-5 w-auto rounded-sm"
-                  width={50}
-                  height={20}
-                />
+                <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-5 w-auto rounded-sm" />
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{t.footer.tagline}</p>
             </div>
