@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Menu, X, Wallet, Moon, Sun, ExternalLink, ChevronLeft, ChevronRight, Globe } from "lucide-react"
+import { Menu, X, Wallet, Moon, Sun, Globe } from "lucide-react"
 import Link from "next/link"
 
 const translations = {
@@ -14,31 +14,11 @@ const translations = {
       sustainability: "Sustainability",
       boutique: "Boutique",
       connect: "Connect",
-      connected: "Connected",
     },
     hero: {
-      slides: [
-        {
-          title: "Eternal Elegance,\nInfinite Expression",
-          subtitle: "Collection",
-          description: "Chanel's timeless elegance meets digital innovation.",
-        },
-        {
-          title: "The Little Black Dress\nNow Exists Everywhere",
-          subtitle: "Phygital Fashion",
-          description: "Iconic designs across physical and virtual realities.",
-        },
-        {
-          title: "Own the Runway,\nWalk Both Worlds",
-          subtitle: "Democratized Exclusivity",
-          description: "Ultra-premium positioning for digital natives.",
-        },
-        {
-          title: "Where Craftsmanship\nMeets Code",
-          subtitle: "100+ Years of Heritage",
-          description: "Same ateliers, same standards, new canvas.",
-        },
-      ],
+      title: "Eternal Elegance,\nInfinite Expression",
+      subtitle: "Collection",
+      description: "Chanel's timeless elegance meets digital innovation.",
       explore: "Explore Collection",
       learn: "Learn More",
     },
@@ -52,19 +32,13 @@ const translations = {
     collection: {
       subtitle: "Democratized Exclusivity",
       title: "The Collection",
-      digital: {
-        title: "Digital Wearables",
-        description: "Exclusive digital fashion for your Decentraland avatar.",
-      },
+      digital: { title: "Digital Wearables", description: "Exclusive digital fashion for your Decentraland avatar." },
       phygital: {
         title: "Phygital Pairs",
         description: "Digital NFT paired with exclusive physical piece.",
         badge: "SIGNATURE",
       },
-      limited: {
-        title: "Limited Editions",
-        description: "Ultra-exclusive drops. Never more than 2,000 pieces.",
-      },
+      limited: { title: "Limited Editions", description: "Ultra-exclusive drops. Never more than 2,000 pieces." },
       view: "View Collection",
     },
     proof: {
@@ -77,11 +51,7 @@ const translations = {
       subtitle: "Luxury That Doesn't Cost the Earth",
       title: "Sustainable Innovation",
       description: "Digital-first fashion reduces overproduction. Made-to-order pieces eliminate waste.",
-      stats: {
-        carbon: "Carbon-neutral",
-        waste: "Waste",
-        longevity: "Longevity",
-      },
+      stats: { carbon: "Carbon-neutral", waste: "Waste", longevity: "Longevity" },
     },
     boutique: {
       title: "Visit Our Virtual Boutique",
@@ -104,31 +74,11 @@ const translations = {
       sustainability: "Durabilité",
       boutique: "Boutique",
       connect: "Connecter",
-      connected: "Connecté",
     },
     hero: {
-      slides: [
-        {
-          title: "Élégance Éternelle,\nExpression Infinie",
-          subtitle: "Collection",
-          description: "L'élégance intemporelle de Chanel rencontre l'innovation numérique.",
-        },
-        {
-          title: "La Petite Robe Noire\nExiste Partout",
-          subtitle: "Phygital Fashion",
-          description: "Designs iconiques à travers les réalités physiques et virtuelles.",
-        },
-        {
-          title: "Possédez le Podium,\nMarchez Dans Deux Mondes",
-          subtitle: "Exclusivité Démocratisée",
-          description: "Positionnement ultra-premium pour les natifs du numérique.",
-        },
-        {
-          title: "Où l'Artisanat\nRencontre le Code",
-          subtitle: "100+ Ans d'Héritage",
-          description: "Mêmes ateliers, mêmes standards, nouvelle toile.",
-        },
-      ],
+      title: "Élégance Éternelle,\nExpression Infinie",
+      subtitle: "Collection",
+      description: "L'élégance intemporelle de Chanel rencontre l'innovation numérique.",
       explore: "Explorer la Collection",
       learn: "En Savoir Plus",
     },
@@ -151,10 +101,7 @@ const translations = {
         description: "NFT numérique associé à une pièce physique exclusive.",
         badge: "SIGNATURE",
       },
-      limited: {
-        title: "Éditions Limitées",
-        description: "Drops ultra-exclusifs. Jamais plus de 2 000 pièces.",
-      },
+      limited: { title: "Éditions Limitées", description: "Drops ultra-exclusifs. Jamais plus de 2 000 pièces." },
       view: "Voir la Collection",
     },
     proof: {
@@ -171,11 +118,7 @@ const translations = {
       subtitle: "Le Luxe Qui Ne Coûte Pas la Terre",
       title: "Innovation Durable",
       description: "La mode numérique d'abord réduit la surproduction. Les pièces sur mesure éliminent le gaspillage.",
-      stats: {
-        carbon: "Neutre en carbone",
-        waste: "Déchets",
-        longevity: "Longévité",
-      },
+      stats: { carbon: "Neutre en carbone", waste: "Déchets", longevity: "Longévité" },
     },
     boutique: {
       title: "Visitez Notre Boutique Virtuelle",
@@ -196,13 +139,6 @@ const translations = {
 function CollectionSlideshow({ images, alt }: { images: string[]; alt: string }) {
   const [currentIndex, setCurrentIndex] = useState(0)
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length)
-    }, 3000)
-    return () => clearInterval(timer)
-  }, [images.length])
-
   return (
     <div className="relative aspect-square bg-muted overflow-hidden rounded-sm group">
       {images.map((image, index) => (
@@ -210,13 +146,10 @@ function CollectionSlideshow({ images, alt }: { images: string[]; alt: string })
           key={index}
           src={image || "/placeholder.svg"}
           alt={`${alt} ${index + 1}`}
-          width={600}
-          height={600}
-          loading={index === 0 ? "eager" : "lazy"}
-          fetchPriority={index === 0 ? "high" : "auto"}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-            index === currentIndex ? "opacity-100" : "opacity-0"
-          }`}
+          width={400}
+          height={400}
+          loading="lazy"
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${index === currentIndex ? "opacity-100" : "opacity-0"}`}
         />
       ))}
       <div
@@ -225,10 +158,11 @@ function CollectionSlideshow({ images, alt }: { images: string[]; alt: string })
         aria-label="Slideshow indicators"
       >
         {images.map((_, index) => (
-          <div
+          <button
             key={index}
+            onClick={() => setCurrentIndex(index)}
             className={`h-1 rounded-full transition-all ${index === currentIndex ? "w-6 bg-white" : "w-1 bg-white/50"}`}
-            aria-label={`Slide ${index + 1}`}
+            aria-label={`View slide ${index + 1}`}
             aria-current={index === currentIndex}
           />
         ))}
@@ -239,14 +173,10 @@ function CollectionSlideshow({ images, alt }: { images: string[]; alt: string })
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [walletConnected, setWalletConnected] = useState(false)
   const [darkMode, setDarkMode] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
   const [language, setLanguage] = useState<"en" | "fr">("en")
   const [mounted, setMounted] = useState(false)
-  const [showNav, setShowNav] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
-  const [isHoveringTop, setIsHoveringTop] = useState(false)
 
   const t = translations[language]
 
@@ -268,188 +198,60 @@ export default function Home() {
     ],
   }
 
-  const heroSlides = t.hero.slides.map((slide, index) => ({
-    ...slide,
-    image: [
-      "/chanel-evening-wear-luxury-nft.jpg",
-      "/chanel-metaverse-boutique-interior.jpg",
-      "/chanel-decentraland-collaboration-fashion-show.jpg",
-      "/luxury-fashion-metaverse-chanel.jpg",
-    ][index],
-  }))
+  const heroImage = "/chanel-evening-wear-luxury-nft.jpg"
 
   useEffect(() => {
     setMounted(true)
     if (typeof window !== "undefined") {
       const savedDarkMode = localStorage.getItem("chanel-darkMode")
-      const isDark = savedDarkMode
-        ? savedDarkMode === "true"
-        : window.matchMedia("(prefers-color-scheme: dark)").matches
-      setDarkMode(isDark)
-      if (isDark) {
+      if (savedDarkMode === "true") {
+        setDarkMode(true)
         document.documentElement.classList.add("dark")
       }
-
       const savedLanguage = localStorage.getItem("chanel-language")
-      if (savedLanguage === "en" || savedLanguage === "fr") {
-        setLanguage(savedLanguage)
-      }
+      if (savedLanguage === "en" || savedLanguage === "fr") setLanguage(savedLanguage)
     }
   }, [])
 
-  useEffect(() => {
-    if (!mounted) return
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY
-
-      if (currentScrollY < 10) {
-        setShowNav(true)
-      } else if (currentScrollY > lastScrollY) {
-        if (!isHoveringTop) {
-          setShowNav(false)
-        }
-      } else {
-        setShowNav(true)
-      }
-
-      setLastScrollY(currentScrollY)
-    }
-
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [mounted, lastScrollY, isHoveringTop])
-
-  useEffect(() => {
-    if (!mounted) return
-
-    let timeoutId: NodeJS.Timeout
-    const handleMouseMove = (e: MouseEvent) => {
-      clearTimeout(timeoutId)
-      timeoutId = setTimeout(() => {
-        if (e.clientY < 100) {
-          setIsHoveringTop(true)
-          setShowNav(true)
-        } else {
-          setIsHoveringTop(false)
-        }
-      }, 50)
-    }
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true })
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove)
-      clearTimeout(timeoutId)
-    }
-  }, [mounted])
-
   const toggleDarkMode = () => {
-    if (typeof window !== "undefined") {
-      const newDarkMode = !darkMode
-      setDarkMode(newDarkMode)
-      document.documentElement.classList.toggle("dark")
-      localStorage.setItem("chanel-darkMode", String(newDarkMode))
-    }
+    const newDarkMode = !darkMode
+    setDarkMode(newDarkMode)
+    document.documentElement.classList.toggle("dark")
+    if (typeof window !== "undefined") localStorage.setItem("chanel-darkMode", String(newDarkMode))
   }
 
   const toggleLanguage = () => {
     const newLanguage = language === "en" ? "fr" : "en"
     setLanguage(newLanguage)
-    if (typeof window !== "undefined") {
-      localStorage.setItem("chanel-language", newLanguage)
-    }
+    if (typeof window !== "undefined") localStorage.setItem("chanel-language", newLanguage)
   }
 
-  const handleConnectWallet = () => {
-    setWalletConnected(!walletConnected)
-  }
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
-  }
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
-  }
-
-  useEffect(() => {
-    if (!mounted) return
-
-    const slideInterval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
-    }, 5000)
-
-    return () => clearInterval(slideInterval)
-  }, [mounted, heroSlides.length])
-
-  if (!mounted) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <img
-            src="/chanel-logo.png"
-            alt="Chanel"
-            className="h-12 w-auto mx-auto dark:invert"
-            width={120}
-            height={48}
-          />
-          <p className="text-sm text-muted-foreground">Loading...</p>
-        </div>
-      </div>
-    )
-  }
+  if (!mounted) return null
 
   return (
-    <div className="min-h-screen bg-background transition-colors duration-300">
-      <div className="bg-primary text-primary-foreground py-2 px-6 lg:px-8">
+    <div className="min-h-screen bg-background">
+      <div className="bg-primary text-primary-foreground py-2 px-6">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-xs">
-          <div className="flex items-center gap-6">
-            <a
-              href="https://www.chanel.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-              aria-label="Visit Chanel website"
-            >
-              <img src="/chanel-logo.png" alt="Chanel" className="h-5 w-auto dark:invert" width={60} height={20} />
-              <ExternalLink className="w-3 h-3" aria-hidden="true" />
-            </a>
-            <span className="opacity-50" aria-hidden="true">
-              ×
-            </span>
-            <a
-              href="https://decentraland.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-              aria-label="Visit Decentraland website"
-            >
-              <img
-                src="/decentraland-logo.jpg"
-                alt="Decentraland"
-                className="h-5 w-auto rounded-sm"
-                width={60}
-                height={20}
-              />
-              <ExternalLink className="w-3 h-3" aria-hidden="true" />
-            </a>
+          <div className="flex items-center gap-4">
+            <img src="/chanel-logo.png" alt="Chanel" className="h-5 w-auto dark:invert" width={60} height={20} />
+            <span className="opacity-50">×</span>
+            <img
+              src="/decentraland-logo.jpg"
+              alt="Decentraland"
+              className="h-5 w-auto rounded-sm"
+              width={60}
+              height={20}
+            />
           </div>
-          <div className="hidden sm:block text-[10px] tracking-wider opacity-70">PHYGITAL LUXURY EXPERIENCE</div>
         </div>
       </div>
 
-      <nav
-        className={`sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border transition-transform duration-300 ${
-          showNav ? "translate-y-0" : "-translate-y-full"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+      <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
               <img src="/chanel-logo.png" alt="Chanel" className="h-8 w-auto dark:invert" width={80} height={32} />
-              <span className="text-xs opacity-40" aria-hidden="true">
-                ×
-              </span>
+              <span className="text-xs opacity-40">×</span>
               <img
                 src="/decentraland-logo.jpg"
                 alt="Decentraland"
@@ -460,74 +262,49 @@ export default function Home() {
             </div>
 
             <div className="hidden md:flex items-center gap-6">
-              <a href="#collection" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
+              <a href="#collection" className="text-sm hover:text-muted-foreground">
                 {t.nav.collection}
               </a>
-              <a href="#phygital" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
+              <a href="#phygital" className="text-sm hover:text-muted-foreground">
                 {t.nav.phygital}
               </a>
-              <a href="#sustainability" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
+              <a href="#sustainability" className="text-sm hover:text-muted-foreground">
                 {t.nav.sustainability}
               </a>
-              <a href="#boutique" className="text-sm tracking-wide hover:text-muted-foreground transition-colors">
+              <a href="#boutique" className="text-sm hover:text-muted-foreground">
                 {t.nav.boutique}
               </a>
               <button
                 onClick={toggleLanguage}
-                className="p-2 hover:bg-accent rounded-md transition-colors flex items-center gap-1.5"
+                className="p-2 hover:bg-accent rounded-md"
                 aria-label={`Switch to ${language === "en" ? "French" : "English"}`}
               >
-                <Globe className="w-4 h-4" aria-hidden="true" />
-                <span className="text-xs font-medium">{language.toUpperCase()}</span>
+                <Globe className="w-4 h-4" />
               </button>
               <button
                 onClick={toggleDarkMode}
-                className="p-2 hover:bg-accent rounded-md transition-colors"
+                className="p-2 hover:bg-accent rounded-md"
                 aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
               >
-                {darkMode ? (
-                  <Sun className="w-4 h-4" aria-hidden="true" />
-                ) : (
-                  <Moon className="w-4 h-4" aria-hidden="true" />
-                )}
+                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
               <Link href="/connect-wallet">
-                <Button variant="default" size="sm" className="gap-2" aria-label="Connect wallet">
-                  <Wallet className="w-4 h-4" aria-hidden="true" />
+                <Button size="sm" className="gap-2">
+                  <Wallet className="w-4 h-4" />
                   {t.nav.connect}
                 </Button>
               </Link>
             </div>
 
             <div className="flex md:hidden items-center gap-2">
-              <button
-                onClick={toggleLanguage}
-                className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label={`Switch to ${language === "en" ? "French" : "English"}`}
-              >
-                <Globe className="w-5 h-5" aria-hidden="true" />
+              <button onClick={toggleLanguage} className="p-2" aria-label="Switch language">
+                <Globe className="w-5 h-5" />
               </button>
-              <button
-                onClick={toggleDarkMode}
-                className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
-              >
-                {darkMode ? (
-                  <Sun className="w-5 h-5" aria-hidden="true" />
-                ) : (
-                  <Moon className="w-5 h-5" aria-hidden="true" />
-                )}
+              <button onClick={toggleDarkMode} className="p-2" aria-label="Toggle theme">
+                {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </button>
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={mobileMenuOpen}
-              >
-                {mobileMenuOpen ? (
-                  <X className="w-6 h-6" aria-hidden="true" />
-                ) : (
-                  <Menu className="w-6 h-6" aria-hidden="true" />
-                )}
+              <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle menu">
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
           </div>
@@ -536,21 +313,21 @@ export default function Home() {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-border bg-background">
             <div className="px-6 py-6 space-y-4">
-              <a href="#collection" className="block text-sm tracking-wide">
+              <a href="#collection" className="block text-sm">
                 {t.nav.collection}
               </a>
-              <a href="#phygital" className="block text-sm tracking-wide">
+              <a href="#phygital" className="block text-sm">
                 {t.nav.phygital}
               </a>
-              <a href="#sustainability" className="block text-sm tracking-wide">
+              <a href="#sustainability" className="block text-sm">
                 {t.nav.sustainability}
               </a>
-              <a href="#boutique" className="block text-sm tracking-wide">
+              <a href="#boutique" className="block text-sm">
                 {t.nav.boutique}
               </a>
-              <Link href="/connect-wallet" className="w-full">
-                <Button variant="default" size="sm" className="w-full gap-2">
-                  <Wallet className="w-4 h-4" aria-hidden="true" />
+              <Link href="/connect-wallet">
+                <Button size="sm" className="w-full gap-2">
+                  <Wallet className="w-4 h-4" />
                   {t.nav.connect}
                 </Button>
               </Link>
@@ -560,93 +337,54 @@ export default function Home() {
       </nav>
 
       <section className="relative h-screen overflow-hidden">
-        <div className="relative h-full">
-          {heroSlides.map((slide, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 transition-opacity duration-1000 ${
-                index === currentSlide ? "opacity-100" : "opacity-0"
-              }`}
-              aria-hidden={index !== currentSlide}
-            >
-              <div className="absolute inset-0">
-                <img
-                  src={slide.image || "/placeholder.svg"}
-                  alt={slide.title}
-                  width={1920}
-                  height={1080}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  fetchPriority={index === 0 ? "high" : "auto"}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
-              </div>
+        <div className="absolute inset-0">
+          <img
+            src={heroImage || "/placeholder.svg"}
+            alt={t.hero.title}
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
+        </div>
 
-              <div className="relative h-full flex items-center justify-center px-6 lg:px-8">
-                <div className="max-w-5xl mx-auto text-center space-y-8 text-white">
-                  <div className="space-y-6">
-                    <p className="text-xs tracking-[0.3em] uppercase opacity-80 animate-fade-in">{slide.subtitle}</p>
-                    <h1 className="font-[family-name:var(--font-playfair)] text-5xl md:text-7xl lg:text-8xl leading-[1.1] text-balance whitespace-pre-line animate-fade-in-up">
-                      {slide.title}
-                    </h1>
-                  </div>
-                  <p className="text-lg md:text-xl opacity-90 leading-relaxed max-w-3xl mx-auto text-pretty animate-fade-in-up-delay">
-                    {slide.description}
-                  </p>
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-                    <a href="#collection">
-                      <Button
-                        size="lg"
-                        className="min-w-[200px] bg-white text-black hover:bg-white/90 hover:shadow-[0_8px_30px_rgb(255,255,255,0.4)] transition-all duration-300"
-                      >
-                        {t.hero.explore}
-                      </Button>
-                    </a>
-                    <a href="#proof">
-                      <Button
-                        size="lg"
-                        variant="outline"
-                        className="min-w-[200px] border-white/30 text-white hover:bg-white/10 bg-transparent hover:shadow-[0_8px_30px_rgb(255,255,255,0.3)] transition-all duration-300"
-                      >
-                        {t.hero.learn}
-                      </Button>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="absolute top-8 left-8 bg-white/10 backdrop-blur-sm p-4 rounded-sm" aria-hidden="true">
-                <img src="/chanel-logo.png" alt="" className="h-10 md:h-12 w-auto invert" width={120} height={48} />
-              </div>
+        <div className="relative h-full flex items-center justify-center px-6">
+          <div className="max-w-5xl mx-auto text-center space-y-8 text-white">
+            <div className="space-y-6">
+              <p className="text-xs tracking-[0.3em] uppercase opacity-80">{t.hero.subtitle}</p>
+              <h1 className="font-[family-name:var(--font-playfair)] text-5xl md:text-7xl lg:text-8xl leading-[1.1] whitespace-pre-line">
+                {t.hero.title}
+              </h1>
             </div>
-          ))}
+            <p className="text-lg md:text-xl opacity-90 leading-relaxed max-w-3xl mx-auto">{t.hero.description}</p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+              <a href="#collection">
+                <Button size="lg" className="min-w-[200px] bg-white text-black hover:bg-white/90">
+                  {t.hero.explore}
+                </Button>
+              </a>
+              <a href="#proof">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="min-w-[200px] border-white/30 text-white hover:bg-white/10 bg-transparent"
+                >
+                  {t.hero.learn}
+                </Button>
+              </a>
+            </div>
+          </div>
         </div>
-
-        <button
-          onClick={prevSlide}
-          className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full transition-all text-white"
-          aria-label="Previous slide"
-        >
-          <ChevronLeft className="w-6 h-6" aria-hidden="true" />
-        </button>
-        <button
-          onClick={nextSlide}
-          className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full transition-all text-white"
-          aria-label="Next slide"
-        >
-          <ChevronRight className="w-6 h-6" aria-hidden="true" />
-        </button>
       </section>
 
-      <section className="py-20 px-6 lg:px-8 bg-secondary/50">
+      <section className="py-20 px-6 bg-secondary/50">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl leading-relaxed text-balance">
-            "{t.quote}"
-          </p>
+          <p className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl leading-relaxed">"{t.quote}"</p>
         </div>
       </section>
 
-      <section id="phygital" className="py-24 px-6 lg:px-8">
+      <section id="phygital" className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
@@ -670,7 +408,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="collection" className="py-24 px-6 lg:px-8 bg-accent/30">
+      <section id="collection" className="py-24 px-6 bg-accent/30">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 space-y-4">
             <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.collection.subtitle}</p>
@@ -678,7 +416,7 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="p-8 space-y-6 bg-card hover:shadow-lg transition-shadow">
+            <Card className="p-8 space-y-6 bg-card">
               <CollectionSlideshow images={collectionImages.digital} alt="Digital Wearables" />
               <div className="space-y-4">
                 <h3 className="font-[family-name:var(--font-playfair)] text-2xl">{t.collection.digital.title}</h3>
@@ -687,7 +425,7 @@ export default function Home() {
               </div>
             </Card>
 
-            <Card className="p-8 space-y-6 bg-primary text-primary-foreground hover:shadow-lg transition-shadow">
+            <Card className="p-8 space-y-6 bg-primary text-primary-foreground">
               <CollectionSlideshow images={collectionImages.phygital} alt="Phygital Pairs" />
               <div className="space-y-4">
                 <div className="inline-block px-3 py-1 bg-primary-foreground/20 text-xs tracking-wider rounded-sm">
@@ -703,7 +441,7 @@ export default function Home() {
               </div>
             </Card>
 
-            <Card className="p-8 space-y-6 bg-card hover:shadow-lg transition-shadow">
+            <Card className="p-8 space-y-6 bg-card">
               <CollectionSlideshow images={collectionImages.limited} alt="Limited Editions" />
               <div className="space-y-4">
                 <h3 className="font-[family-name:var(--font-playfair)] text-2xl">{t.collection.limited.title}</h3>
@@ -715,7 +453,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="proof" className="py-24 px-6 lg:px-8">
+      <section id="proof" className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="aspect-square bg-muted relative overflow-hidden rounded-sm order-2 md:order-1">
@@ -747,7 +485,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="sustainability" className="py-24 px-6 lg:px-8 bg-secondary/50">
+      <section id="sustainability" className="py-24 px-6 bg-secondary/50">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">{t.sustainability.subtitle}</p>
           <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight">
@@ -771,48 +509,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="boutique" className="py-24 px-6 lg:px-8">
+      <section id="boutique" className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <Card className="p-12 md:p-16 bg-primary text-primary-foreground text-center space-y-8 relative overflow-hidden">
-            <div className="absolute inset-0 opacity-10">
-              <img
-                src="/chanel-metaverse-boutique-interior.jpg"
-                alt="Virtual Boutique Background"
-                className="w-full h-full object-cover"
-                width={1200}
-                height={800}
-                loading="lazy"
-              />
-            </div>
-            <div className="absolute top-8 right-8 opacity-20 z-10">
-              <img
-                src="/chanel-logo.png"
-                alt=""
-                className="h-20 w-auto invert"
-                width={200}
-                height={80}
-                loading="lazy"
-              />
-            </div>
-            <div className="absolute bottom-8 left-8 opacity-20 z-10">
-              <img
-                src="/decentraland-logo.jpg"
-                alt=""
-                className="h-16 w-auto rounded-sm"
-                width={160}
-                height={64}
-                loading="lazy"
-              />
-            </div>
-            <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight relative z-10">
+          <Card className="p-12 md:p-16 bg-primary text-primary-foreground text-center space-y-8">
+            <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight">
               {t.boutique.title}
             </h2>
-            <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto leading-relaxed relative z-10">
+            <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto leading-relaxed">
               {t.boutique.description}
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 relative z-10">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
               <Link href="/waitlist">
-                <Button size="lg" variant="secondary" className="min-w-[200px]" aria-label="Join waitlist">
+                <Button size="lg" variant="secondary" className="min-w-[200px]">
                   {t.boutique.enter}
                 </Button>
               </Link>
@@ -821,7 +529,6 @@ export default function Home() {
                   size="lg"
                   variant="outline"
                   className="min-w-[200px] border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
-                  aria-label="Get coordinates in Decentraland"
                 >
                   {t.boutique.coordinates}
                 </Button>
@@ -831,15 +538,13 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-border py-12 px-6 lg:px-8">
+      <footer className="border-t border-border py-12 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-4 gap-12">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <img src="/chanel-logo.png" alt="Chanel" className="h-6 w-auto dark:invert" width={60} height={24} />
-                <span className="text-xs opacity-40" aria-hidden="true">
-                  ×
-                </span>
+                <span className="text-xs opacity-40">×</span>
                 <img
                   src="/decentraland-logo.jpg"
                   alt="Decentraland"
@@ -851,64 +556,54 @@ export default function Home() {
               <p className="text-xs text-muted-foreground leading-relaxed">{t.footer.tagline}</p>
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-medium tracking-wide">{t.footer.collection}</h3>
+              <h3 className="text-sm font-medium">{t.footer.collection}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <a href="#collection" className="hover:text-foreground transition-colors">
+                  <a href="#collection" className="hover:text-foreground">
                     {t.collection.digital.title}
                   </a>
                 </li>
                 <li>
-                  <a href="#collection" className="hover:text-foreground transition-colors">
+                  <a href="#collection" className="hover:text-foreground">
                     {t.collection.phygital.title}
                   </a>
                 </li>
                 <li>
-                  <a href="#collection" className="hover:text-foreground transition-colors">
+                  <a href="#collection" className="hover:text-foreground">
                     {t.collection.limited.title}
                   </a>
                 </li>
               </ul>
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-medium tracking-wide">{t.footer.about}</h3>
+              <h3 className="text-sm font-medium">{t.footer.about}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <a
-                    href="#phygital"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-foreground transition-colors"
-                  >
+                  <a href="#phygital" className="hover:text-foreground">
                     {t.nav.phygital}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#sustainability"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-foreground transition-colors"
-                  >
+                  <a href="#sustainability" className="hover:text-foreground">
                     {t.nav.sustainability}
                   </a>
                 </li>
                 <li>
-                  <a href="#boutique" className="hover:text-foreground transition-colors">
+                  <a href="#boutique" className="hover:text-foreground">
                     {t.nav.boutique}
                   </a>
                 </li>
               </ul>
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-medium tracking-wide">{t.footer.connect}</h3>
+              <h3 className="text-sm font-medium">{t.footer.connect}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
                   <a
                     href="https://instagram.com/chanelxdecentraland"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-foreground transition-colors"
+                    className="hover:text-foreground"
                   >
                     Instagram
                   </a>
@@ -918,13 +613,13 @@ export default function Home() {
                     href="https://twitter.com/chanelxdcl"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-foreground transition-colors"
+                    className="hover:text-foreground"
                   >
                     Twitter
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-foreground transition-colors">
+                  <a href="#" className="hover:text-foreground">
                     Discord
                   </a>
                 </li>
