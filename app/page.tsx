@@ -364,6 +364,16 @@ export default function Home() {
     setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
   }
 
+  useEffect(() => {
+    if (!mounted) return
+
+    const slideInterval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
+    }, 5000) // Auto-advance every 5 seconds
+
+    return () => clearInterval(slideInterval)
+  }, [mounted, heroSlides.length])
+
   if (!mounted) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
