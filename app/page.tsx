@@ -237,6 +237,9 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [language, setLanguage] = useState<"en" | "fr">("en")
   const [mounted, setMounted] = useState(false)
+  const [showNav, setShowNav] = useState(true)
+  const [lastScrollY, setLastScrollY] = useState(0)
+  const [isHoveringTop, setIsHoveringTop] = useState(false)
 
   const t = translations[language]
 
@@ -271,31 +274,82 @@ export default function Home() {
   useEffect(() => {
     setMounted(true)
     if (typeof window !== "undefined") {
-      const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+      // Load dark mode preference
+      const savedDarkMode = localStorage.getItem("chanel-darkMode")
+      const isDark = savedDarkMode
+        ? savedDarkMode === "true"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
       setDarkMode(isDark)
       if (isDark) {
         document.documentElement.classList.add("dark")
+      }
+
+      // Load language preference
+      const savedLanguage = localStorage.getItem("chanel-language")
+      if (savedLanguage === "en" || savedLanguage === "fr") {
+        setLanguage(savedLanguage)
       }
     }
   }, [])
 
   useEffect(() => {
     if (!mounted) return
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
-    }, 5000)
-    return () => clearInterval(timer)
-  }, [mounted, heroSlides.length])
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+
+      if (currentScrollY < 10) {
+        // Always show nav at top of page
+        setShowNav(true)
+      } else if (currentScrollY > lastScrollY) {
+        // Scrolling down - hide nav unless hovering
+        if (!isHoveringTop) {
+          setShowNav(false)
+        }
+      } else {
+        // Scrolling up - show nav
+        setShowNav(true)
+      }
+
+      setLastScrollY(currentScrollY)
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [mounted, lastScrollY, isHoveringTop])
+
+  useEffect(() => {
+    if (!mounted) return
+
+    const handleMouseMove = (e: MouseEvent) => {
+      // Show nav if cursor is within 100px of top
+      if (e.clientY < 100) {
+        setIsHoveringTop(true)
+        setShowNav(true)
+      } else {
+        setIsHoveringTop(false)
+      }
+    }
+
+    window.addEventListener("mousemove", handleMouseMove)
+    return () => window.removeEventListener("mousemove", handleMouseMove)
+  }, [mounted])
 
   const toggleDarkMode = () => {
     if (typeof window !== "undefined") {
-      setDarkMode(!darkMode)
+      const newDarkMode = !darkMode
+      setDarkMode(newDarkMode)
       document.documentElement.classList.toggle("dark")
+      localStorage.setItem("chanel-darkMode", String(newDarkMode))
     }
   }
 
   const toggleLanguage = () => {
-    setLanguage((prev) => (prev === "en" ? "fr" : "en"))
+    const newLanguage = language === "en" ? "fr" : "en"
+    setLanguage(newLanguage)
+    if (typeof window !== "undefined") {
+      localStorage.setItem("chanel-language", newLanguage)
+    }
   }
 
   const handleConnectWallet = () => {
@@ -367,7 +421,11 @@ export default function Home() {
       </div>
 
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+      <nav
+        className={`sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border transition-transform duration-300 ${
+          showNav ? "translate-y-0" : "-translate-y-full"
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <div className="flex items-center gap-3">
@@ -820,12 +878,22 @@ export default function Home() {
               <h3 className="text-sm font-medium tracking-wide">{t.footer.about}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <a href="#phygital" className="hover:text-foreground transition-colors">
+                  <a
+                    href="#phygital"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground transition-colors"
+                  >
                     {t.nav.phygital}
                   </a>
                 </li>
                 <li>
-                  <a href="#sustainability" className="hover:text-foreground transition-colors">
+                  <a
+                    href="#sustainability"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground transition-colors"
+                  >
                     {t.nav.sustainability}
                   </a>
                 </li>

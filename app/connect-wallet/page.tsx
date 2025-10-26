@@ -139,20 +139,40 @@ export default function ConnectWallet() {
   const t = translations[language]
 
   useEffect(() => {
-    const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-    setDarkMode(isDark)
-    if (isDark) {
-      document.documentElement.classList.add("dark")
+    if (typeof window !== "undefined") {
+      // Load dark mode preference
+      const savedDarkMode = localStorage.getItem("chanel-darkMode")
+      const isDark = savedDarkMode
+        ? savedDarkMode === "true"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
+      setDarkMode(isDark)
+      if (isDark) {
+        document.documentElement.classList.add("dark")
+      }
+
+      // Load language preference
+      const savedLanguage = localStorage.getItem("chanel-language")
+      if (savedLanguage === "en" || savedLanguage === "fr") {
+        setLanguage(savedLanguage)
+      }
     }
   }, [])
 
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode)
+    const newDarkMode = !darkMode
+    setDarkMode(newDarkMode)
     document.documentElement.classList.toggle("dark")
+    if (typeof window !== "undefined") {
+      localStorage.setItem("chanel-darkMode", String(newDarkMode))
+    }
   }
 
   const toggleLanguage = () => {
-    setLanguage((prev) => (prev === "en" ? "fr" : "en"))
+    const newLanguage = language === "en" ? "fr" : "en"
+    setLanguage(newLanguage)
+    if (typeof window !== "undefined") {
+      localStorage.setItem("chanel-language", newLanguage)
+    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
