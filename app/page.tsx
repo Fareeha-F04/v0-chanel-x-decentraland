@@ -210,6 +210,9 @@ function CollectionSlideshow({ images, alt }: { images: string[]; alt: string })
           key={index}
           src={image || "/placeholder.svg"}
           alt={`${alt} ${index + 1}`}
+          width={600}
+          height={600}
+          loading={index === 0 ? "eager" : "lazy"}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
             index === currentIndex ? "opacity-100" : "opacity-0"
           }`}
@@ -233,6 +236,7 @@ export default function Home() {
   const [darkMode, setDarkMode] = useState(false)
   const [currentSlide, setCurrentSlide] = useState(0)
   const [language, setLanguage] = useState<"en" | "fr">("en")
+  const [mounted, setMounted] = useState(false)
 
   const t = translations[language]
 
@@ -265,25 +269,29 @@ export default function Home() {
   }))
 
   useEffect(() => {
-    // Check system preference on mount
-    const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-    setDarkMode(isDark)
-    if (isDark) {
-      document.documentElement.classList.add("dark")
+    setMounted(true)
+    if (typeof window !== "undefined") {
+      const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+      setDarkMode(isDark)
+      if (isDark) {
+        document.documentElement.classList.add("dark")
+      }
     }
   }, [])
 
   useEffect(() => {
+    if (!mounted) return
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
-    }, 5000) // Change slide every 5 seconds
-
+    }, 5000)
     return () => clearInterval(timer)
-  }, [heroSlides.length])
+  }, [mounted, heroSlides.length])
 
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode)
-    document.documentElement.classList.toggle("dark")
+    if (typeof window !== "undefined") {
+      setDarkMode(!darkMode)
+      document.documentElement.classList.toggle("dark")
+    }
   }
 
   const toggleLanguage = () => {
@@ -302,8 +310,21 @@ export default function Home() {
     setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
   }
 
-  const goToSlide = (index: number) => {
-    setCurrentSlide(index)
+  if (!mounted) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <img
+            src="/chanel-logo.png"
+            alt="Chanel"
+            className="h-12 w-auto mx-auto dark:invert"
+            width={120}
+            height={48}
+          />
+          <p className="text-sm text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -316,19 +337,29 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+              aria-label="Visit Chanel website"
             >
-              <img src="/chanel-logo.png" alt="Chanel" className="h-5 w-auto dark:invert" />
-              <ExternalLink className="w-3 h-3" />
+              <img src="/chanel-logo.png" alt="Chanel" className="h-5 w-auto dark:invert" width={60} height={20} />
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
-            <span className="opacity-50">×</span>
+            <span className="opacity-50" aria-hidden="true">
+              ×
+            </span>
             <a
               href="https://decentraland.org"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+              aria-label="Visit Decentraland website"
             >
-              <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-5 w-auto rounded-sm" />
-              <ExternalLink className="w-3 h-3" />
+              <img
+                src="/decentraland-logo.jpg"
+                alt="Decentraland"
+                className="h-5 w-auto rounded-sm"
+                width={60}
+                height={20}
+              />
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
           </div>
           <div className="hidden sm:block text-[10px] tracking-wider opacity-70">PHYGITAL LUXURY EXPERIENCE</div>
@@ -340,9 +371,17 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <div className="flex items-center gap-3">
-              <img src="/chanel-logo.png" alt="Chanel" className="h-8 w-auto dark:invert" />
-              <span className="text-xs opacity-40">×</span>
-              <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-6 w-auto rounded-sm" />
+              <img src="/chanel-logo.png" alt="Chanel" className="h-8 w-auto dark:invert" width={80} height={32} />
+              <span className="text-xs opacity-40" aria-hidden="true">
+                ×
+              </span>
+              <img
+                src="/decentraland-logo.jpg"
+                alt="Decentraland"
+                className="h-6 w-auto rounded-sm"
+                width={60}
+                height={24}
+              />
             </div>
 
             {/* Desktop Navigation */}
@@ -362,21 +401,25 @@ export default function Home() {
               <button
                 onClick={toggleLanguage}
                 className="p-2 hover:bg-accent rounded-md transition-colors flex items-center gap-1.5"
-                aria-label="Toggle language"
+                aria-label={`Switch to ${language === "en" ? "French" : "English"}`}
               >
-                <Globe className="w-4 h-4" />
+                <Globe className="w-4 h-4" aria-hidden="true" />
                 <span className="text-xs font-medium">{language.toUpperCase()}</span>
               </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label="Toggle dark mode"
+                aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
               >
-                {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                {darkMode ? (
+                  <Sun className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Moon className="w-4 h-4" aria-hidden="true" />
+                )}
               </button>
               <Link href="/connect-wallet">
-                <Button variant="default" size="sm" className="gap-2">
-                  <Wallet className="w-4 h-4" />
+                <Button variant="default" size="sm" className="gap-2" aria-label="Connect wallet">
+                  <Wallet className="w-4 h-4" aria-hidden="true" />
                   {t.nav.connect}
                 </Button>
               </Link>
@@ -387,19 +430,30 @@ export default function Home() {
               <button
                 onClick={toggleLanguage}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label="Toggle language"
+                aria-label={`Switch to ${language === "en" ? "French" : "English"}`}
               >
-                <Globe className="w-5 h-5" />
+                <Globe className="w-5 h-5" aria-hidden="true" />
               </button>
               <button
                 onClick={toggleDarkMode}
                 className="p-2 hover:bg-accent rounded-md transition-colors"
-                aria-label="Toggle dark mode"
+                aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
               >
-                {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+                {darkMode ? (
+                  <Sun className="w-5 h-5" aria-hidden="true" />
+                ) : (
+                  <Moon className="w-5 h-5" aria-hidden="true" />
+                )}
               </button>
-              <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              >
+                {mobileMenuOpen ? (
+                  <X className="w-6 h-6" aria-hidden="true" />
+                ) : (
+                  <Menu className="w-6 h-6" aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>
@@ -423,7 +477,7 @@ export default function Home() {
               </a>
               <Link href="/connect-wallet" className="w-full">
                 <Button variant="default" size="sm" className="w-full gap-2">
-                  <Wallet className="w-4 h-4" />
+                  <Wallet className="w-4 h-4" aria-hidden="true" />
                   {t.nav.connect}
                 </Button>
               </Link>
@@ -444,7 +498,15 @@ export default function Home() {
             >
               {/* Background Image */}
               <div className="absolute inset-0">
-                <img src={slide.image || "/placeholder.svg"} alt={slide.title} className="w-full h-full object-cover" />
+                <img
+                  src={slide.image || "/placeholder.svg"}
+                  alt={slide.title}
+                  width={1920}
+                  height={1080}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  className="w-full h-full object-cover"
+                />
                 <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
               </div>
 
@@ -484,7 +546,13 @@ export default function Home() {
 
               {/* Chanel Logo Overlay */}
               <div className="absolute top-8 left-8 bg-white/10 backdrop-blur-sm p-4 rounded-sm">
-                <img src="/chanel-logo.png" alt="Chanel" className="h-10 md:h-12 w-auto invert" />
+                <img
+                  src="/chanel-logo.png"
+                  alt="Chanel"
+                  className="h-10 md:h-12 w-auto invert"
+                  width={120}
+                  height={48}
+                />
               </div>
             </div>
           ))}
@@ -496,29 +564,15 @@ export default function Home() {
           className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full transition-all text-white"
           aria-label="Previous slide"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-6 h-6" aria-hidden="true" />
         </button>
         <button
           onClick={nextSlide}
           className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full transition-all text-white"
           aria-label="Next slide"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-6 h-6" aria-hidden="true" />
         </button>
-
-        {/* Navigation Dots */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3">
-          {heroSlides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`transition-all rounded-full ${
-                index === currentSlide ? "w-8 h-2 bg-white" : "w-2 h-2 bg-white/50 hover:bg-white/70"
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
-        </div>
       </section>
 
       {/* Key Message */}
@@ -546,6 +600,9 @@ export default function Home() {
                 src="/chanel-suit-phygital-nfc-chip.jpg"
                 alt="Phygital Concept"
                 className="w-full h-full object-cover"
+                width={600}
+                height={600}
+                loading="lazy"
               />
             </div>
           </div>
@@ -610,6 +667,9 @@ export default function Home() {
                 src="/luxury-nft-authentication-certificate-chanel-digit.jpg"
                 alt="NFT Authentication Certificate"
                 className="w-full h-full object-cover"
+                width={600}
+                height={600}
+                loading="lazy"
               />
             </div>
             <div className="space-y-6 order-1 md:order-2">
@@ -665,13 +725,30 @@ export default function Home() {
                 src="/chanel-metaverse-boutique-interior.jpg"
                 alt="Virtual Boutique Background"
                 className="w-full h-full object-cover"
+                width={1200}
+                height={800}
+                loading="lazy"
               />
             </div>
             <div className="absolute top-8 right-8 opacity-20 z-10">
-              <img src="/chanel-logo.png" alt="Chanel" className="h-20 w-auto invert" />
+              <img
+                src="/chanel-logo.png"
+                alt="Chanel"
+                className="h-20 w-auto invert"
+                width={200}
+                height={80}
+                loading="lazy"
+              />
             </div>
             <div className="absolute bottom-8 left-8 opacity-20 z-10">
-              <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-16 w-auto rounded-sm" />
+              <img
+                src="/decentraland-logo.jpg"
+                alt="Decentraland"
+                className="h-16 w-auto rounded-sm"
+                width={160}
+                height={64}
+                loading="lazy"
+              />
             </div>
             <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-6xl leading-tight relative z-10">
               {t.boutique.title}
@@ -681,7 +758,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 relative z-10">
               <Link href="/waitlist">
-                <Button size="lg" variant="secondary" className="min-w-[200px]">
+                <Button size="lg" variant="secondary" className="min-w-[200px]" aria-label="Join waitlist">
                   {t.boutique.enter}
                 </Button>
               </Link>
@@ -690,6 +767,7 @@ export default function Home() {
                   size="lg"
                   variant="outline"
                   className="min-w-[200px] border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
+                  aria-label="Get coordinates in Decentraland"
                 >
                   {t.boutique.coordinates}
                 </Button>
@@ -704,9 +782,17 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-12">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <img src="/chanel-logo.png" alt="Chanel" className="h-6 w-auto dark:invert" />
-                <span className="text-xs opacity-40">×</span>
-                <img src="/decentraland-logo.jpg" alt="Decentraland" className="h-5 w-auto rounded-sm" />
+                <img src="/chanel-logo.png" alt="Chanel" className="h-6 w-auto dark:invert" width={60} height={24} />
+                <span className="text-xs opacity-40" aria-hidden="true">
+                  ×
+                </span>
+                <img
+                  src="/decentraland-logo.jpg"
+                  alt="Decentraland"
+                  className="h-5 w-auto rounded-sm"
+                  width={50}
+                  height={20}
+                />
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{t.footer.tagline}</p>
             </div>
@@ -734,22 +820,12 @@ export default function Home() {
               <h3 className="text-sm font-medium tracking-wide">{t.footer.about}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <a
-                    href="#phygital"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-foreground transition-colors"
-                  >
+                  <a href="#phygital" className="hover:text-foreground transition-colors">
                     {t.nav.phygital}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#sustainability"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-foreground transition-colors"
-                  >
+                  <a href="#sustainability" className="hover:text-foreground transition-colors">
                     {t.nav.sustainability}
                   </a>
                 </li>

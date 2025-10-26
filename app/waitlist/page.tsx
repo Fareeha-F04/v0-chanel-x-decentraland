@@ -129,6 +129,12 @@ export default function WaitlistPage() {
 
   const t = translations[language]
 
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget
+    const alt = img.alt || "placeholder"
+    img.src = `/placeholder.svg?height=400&width=400&query=${encodeURIComponent(alt)}`
+  }
+
   useEffect(() => {
     const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
     setDarkMode(isDark)
@@ -285,8 +291,9 @@ export default function WaitlistPage() {
               <div className="absolute inset-0 opacity-5 rounded-lg overflow-hidden">
                 <img
                   src="/chanel-digital-avatar-luxury-fashion.jpg"
-                  alt="Background"
+                  alt="Luxury digital fashion background"
                   className="w-full h-full object-cover"
+                  onError={handleImageError}
                 />
               </div>
               {/* Header */}
@@ -377,7 +384,12 @@ export default function WaitlistPage() {
           ) : (
             <Card className="p-8 md:p-12 text-center space-y-8">
               <div className="absolute inset-0 opacity-5 rounded-lg overflow-hidden">
-                <img src="/chanel-nft-collection-display.jpg" alt="Background" className="w-full h-full object-cover" />
+                <img
+                  src="/chanel-nft-collection-display.jpg"
+                  alt="NFT collection display"
+                  className="w-full h-full object-cover"
+                  onError={handleImageError}
+                />
               </div>
               <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-center gap-3 mb-6">
@@ -417,7 +429,12 @@ export default function WaitlistPage() {
             <div className="grid md:grid-cols-3 gap-8">
               <div className="space-y-3">
                 <div className="aspect-square bg-muted rounded-sm overflow-hidden mb-3">
-                  <img src="/chanel-vip-access-card.jpg" alt="Early Access" className="w-full h-full object-cover" />
+                  <img
+                    src="/chanel-vip-access-card.jpg"
+                    alt="Early Access VIP card"
+                    className="w-full h-full object-cover"
+                    onError={handleImageError}
+                  />
                 </div>
                 <p className="font-[family-name:var(--font-playfair)] text-xl">{t.benefits.early.title}</p>
                 <p className="text-sm text-muted-foreground">{t.benefits.early.description}</p>
@@ -426,8 +443,9 @@ export default function WaitlistPage() {
                 <div className="aspect-square bg-muted rounded-sm overflow-hidden mb-3">
                   <img
                     src="/chanel-behind-scenes-atelier.jpg"
-                    alt="Exclusive Updates"
+                    alt="Behind the scenes atelier"
                     className="w-full h-full object-cover"
+                    onError={handleImageError}
                   />
                 </div>
                 <p className="font-[family-name:var(--font-playfair)] text-xl">{t.benefits.updates.title}</p>
@@ -437,8 +455,9 @@ export default function WaitlistPage() {
                 <div className="aspect-square bg-muted rounded-sm overflow-hidden mb-3">
                   <img
                     src="/chanel-exclusive-member-benefits.jpg"
-                    alt="Special Offers"
+                    alt="Exclusive member benefits"
                     className="w-full h-full object-cover"
+                    onError={handleImageError}
                   />
                 </div>
                 <p className="font-[family-name:var(--font-playfair)] text-xl">{t.benefits.offers.title}</p>

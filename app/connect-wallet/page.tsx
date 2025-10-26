@@ -293,11 +293,15 @@ export default function ConnectWallet() {
 
       {/* Hero Section */}
       <section className="relative py-20 px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0 opacity-10">
           <img
-            src="/chanel-digital-avatar-luxury-fashion.jpg"
+            src="/chanel-wallet-connection-hero.jpg"
             alt="Background"
             className="w-full h-full object-cover"
+            onError={(e) => {
+              const target = e.target as HTMLImageElement
+              target.src = "/luxury-digital-wallet-blockchain-connection.jpg"
+            }}
           />
         </div>
         <div className="max-w-4xl mx-auto text-center space-y-6 relative z-10">
@@ -409,15 +413,42 @@ export default function ConnectWallet() {
                 <h3 className="font-[family-name:var(--font-playfair)] text-2xl">{t.benefits.title}</h3>
               </div>
               <div className="space-y-6">
-                {t.benefits.items.map((benefit, index) => (
-                  <Card key={index} className="p-6 space-y-3 hover:shadow-lg transition-shadow">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                      <Wallet className="w-5 h-5 text-primary" />
-                    </div>
-                    <h4 className="font-[family-name:var(--font-playfair)] text-xl">{benefit.title}</h4>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
-                  </Card>
-                ))}
+                {t.benefits.items.map((benefit, index) => {
+                  const benefitImages = [
+                    "/chanel-exclusive-vip-access.jpg",
+                    "/chanel-nft-authentication-certificate.jpg",
+                    "/chanel-virtual-boutique-decentraland.jpg",
+                  ]
+                  const benefitImageQueries = [
+                    "luxury VIP exclusive access golden ticket",
+                    "NFT authentication certificate blockchain verification",
+                    "virtual boutique metaverse fashion store",
+                  ]
+
+                  return (
+                    <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow">
+                      <div className="relative h-48 overflow-hidden">
+                        <img
+                          src={benefitImages[index] || "/placeholder.svg"}
+                          alt={benefit.title}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement
+                            target.src = `/placeholder.svg?height=400&width=600&query=${benefitImageQueries[index]}`
+                          }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent" />
+                      </div>
+                      <div className="p-6 space-y-3">
+                        <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                          <Wallet className="w-5 h-5 text-primary" />
+                        </div>
+                        <h4 className="font-[family-name:var(--font-playfair)] text-xl">{benefit.title}</h4>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
+                      </div>
+                    </Card>
+                  )
+                })}
               </div>
             </div>
           </div>

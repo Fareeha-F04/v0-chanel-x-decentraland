@@ -116,12 +116,18 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Optimize animations for better performance */
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Improve rendering performance */
+  img {
+    content-visibility: auto;
   }
 }
 
@@ -264,14 +270,15 @@
   box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 35px rgba(255, 215, 0, 0.3), inset 0 0 15px rgba(255, 215, 0, 0.2);
 }
 
-/* Adding elegant hover effects for all clickable buttons and links */
+/* Optimize hover effects for better performance */
 @layer components {
   /* Button hover effects with subtle shadow */
   button,
   a[href],
   [role="button"] {
     cursor: pointer !important;
-    transition: all 0.3s ease;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    will-change: transform;
   }
 
   button:hover,
@@ -306,5 +313,16 @@
   .dark nav a:hover,
   .dark a[class*="text-"]:hover {
     text-shadow: 0 2px 8px rgba(255, 255, 255, 0.15);
+  }
+
+  /* Ensure minimum touch target size of 48x48px for accessibility */
+  button,
+  a[href],
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }
